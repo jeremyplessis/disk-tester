@@ -1,6 +1,7 @@
 # A venir
 
 - Charte graphique : définition du thème stockage de données pour les pages HTML du projet.
+- Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.
 
 <details><summary>plus d'infos...</summary>
 
@@ -17,6 +18,27 @@
 #### :file_folder: Fichiers impactés
 
 - docs/charte-graphique.md
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
+
+### :package: Conversion des documents en HTML
+
+<details><summary>plus d'infos...</summary>
+
+1. Chaque document .md du projet possède désormais sa version .html jumelle, générée automatiquement.
+2. Le script de conversion ne demande aucune bibliothèque externe : il suffit d'avoir Python 3.
+3. Les pages HTML générées respectent la charte graphique, avec un corps de page large de 85 % de l'écran.
+4. Le fichier AGENTS.md n'est pas converti, conformément aux règles du projet.
+
+#### :file_folder: Fichiers impactés
+
+- scripts/md2html.py
+- CHANGELOG.html
+- docs/charte-graphique.html
 
 #### :ticket: US concernées
 
