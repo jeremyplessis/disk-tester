@@ -40,8 +40,9 @@ body {
     margin: 0 auto;
     background-color: #F4F7FB;
     color: #1C2833;
-    font-family: "Segoe UI", Roboto, "Segoe UI Emoji", "Noto Color Emoji",
-                 "Apple Color Emoji", sans-serif;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
     font-size: 16px;
     line-height: 1.6;
 }
@@ -348,10 +349,22 @@ def _bloc_commence(ligne: str) -> bool:
 # Conversion d'un fichier
 # ---------------------------------------------------------------------------
 
+# Section « US concernées » sans aucune US : elle n'est pas affichée dans le
+# HTML (la mention « (aucune US : ...) » reste dans le fichier .md source).
+_RE_US_VIDE = re.compile(
+    r"<h4>[^<]*US concernées</h4>\s*<ul>\s*<li>\(aucune US[^<]*</li>\s*</ul>\s*"
+)
+
+
+def _retire_us_vides(corps: str) -> str:
+    """Retire les sections « US concernées » qui ne contiennent aucune US."""
+    return _RE_US_VIDE.sub("", corps)
+
+
 def convertit(chemin_md: Path) -> Path:
     """Convertit un fichier .md en .html jumeau et retourne le chemin créé."""
     texte = chemin_md.read_text(encoding="utf-8")
-    corps = _blocs(texte.splitlines())
+    corps = _retire_us_vides(_blocs(texte.splitlines()))
 
     # Titre de la page : premier titre de niveau 1, sinon le nom du fichier.
     m = re.search(r"^#\s+(.+)$", texte, re.MULTILINE)

@@ -38,15 +38,18 @@ carbone pour le texte, et le bleu baie de serveurs comme couleur dominante.
 
 | Élément | Police | Taille | Remarque |
 |---|---|---|---|
-| Corps de texte | `Segoe UI`, `Roboto`, sans-serif | `16px` | Interligne `1.6` pour le confort |
-| Émoticônes | `Segoe UI Emoji`, `Noto Color Emoji`, `Apple Color Emoji` | — | Polices de repli déclarées dans `font-family` pour un affichage garanti 😉 |
+| Corps de texte | `Segoe UI`, `Roboto`, `DejaVu Sans`, `Noto Sans`, Arial | `16px` | Interligne `1.6` pour le confort |
+| Émoticônes | `Segoe UI Emoji`, `Noto Color Emoji`, `Apple Color Emoji` | — | Toujours **après** `sans-serif`, en fin de pile 😉 |
 | Titres | même police que le corps | `1.4` à `2.2em` | Couleur bleu baie de serveurs |
 | Code | `Consolas`, `Fira Code`, monospace | `0.95em` | Sur fond sombre |
 
-💡 **Important** : les polices d'émoticônes doivent être déclarées **à la fin de
-la pile `font-family`**, juste avant `sans-serif`. Sans elles, certains
-systèmes n'ont pas de police de repli et affichent des carrés vides à la place
-des émoticônes.
+💡 **Important — l'ordre des polices compte** : les polices d'émoticônes
+doivent être déclarées **après** `sans-serif`, tout à la fin de la pile
+`font-family`. Certaines polices d'émoticônes (comme Noto Color Emoji)
+contiennent aussi l'espace et les chiffres : si elles sont placées trop tôt,
+elles « captent » ces caractères et les mots se retrouvent très espacés. Avec
+des polices de texte sérieuses avant elles, ce problème disparaît, et les
+émoticônes restent affichées grâce au mécanisme de repli du navigateur.
 
 ## 📐 Mise en page
 
@@ -111,8 +114,9 @@ body {
     margin: 0 auto;
     background-color: #F4F7FB;
     color: #1C2833;
-    font-family: "Segoe UI", Roboto, "Segoe UI Emoji", "Noto Color Emoji",
-                 "Apple Color Emoji", sans-serif;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
     font-size: 16px;
     line-height: 1.6;
 }

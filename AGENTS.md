@@ -69,6 +69,9 @@ Sa structure hiérarchique est la suivante :
 Points importants :
 
 - Les nouveaux changements arrivent dans la section **« A venir »**.
+- Si aucune US n'est concernée, la mention « (aucune US : raison) » figure dans
+  le `.md`, mais la section « US concernées » n'est **pas affichée** dans la
+  version HTML.
 - La skill **`publier-version`** bascule le contenu de la section « A venir »
   dans une version dédiée nommée **`vAAAAMMJJTHHMM`** (horodatage de la
   publication) lorsqu'elle est appelée.

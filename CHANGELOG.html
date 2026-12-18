@@ -11,8 +11,9 @@ body {
     margin: 0 auto;
     background-color: #F4F7FB;
     color: #1C2833;
-    font-family: "Segoe UI", Roboto, "Segoe UI Emoji", "Noto Color Emoji",
-                 "Apple Color Emoji", sans-serif;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
     font-size: 16px;
     line-height: 1.6;
 }
@@ -94,9 +95,25 @@ li > p {
 <li>Charte graphique : définition du thème stockage de données pour les pages HTML du projet.</li>
 <li>Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.</li>
 <li>Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.</li>
+<li>Affichage des pages HTML : espaces des mots corrigés et section « US concernées » masquée sans US.</li>
 </ul>
 <details><summary>plus d'infos...</summary>
 <h2>:bug: Corrections</h2>
+<h3>:hammer: Affichage des pages HTML</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Les mots ne sont plus anormalement espacés dans les pages HTML : les polices d'émoticônes ne captent plus l'espace et les chiffres.</li>
+<li>La section « US concernées » n'apparaît plus dans les pages HTML quand aucune US n'est liée à un changement.</li>
+</ol>
+<h4>:file_folder: Fichiers impactés</h4>
+<ul>
+<li>docs/charte-graphique.md</li>
+<li>docs/charte-graphique.html</li>
+<li>scripts/md2html.py</li>
+<li>CHANGELOG.html</li>
+<li>AGENTS.md</li>
+</ul>
+</details>
 <h3>:hammer: Affichage des émoticônes</h3>
 <details><summary>plus d'infos...</summary>
 <ol>
@@ -110,10 +127,6 @@ li > p {
 <li>scripts/md2html.py</li>
 <li>CHANGELOG.html</li>
 </ul>
-<h4>:ticket: US concernées</h4>
-<ul>
-<li>(aucune US : travail d'initialisation du projet, sans ticket associé)</li>
-</ul>
 </details>
 <h2>:star: Nouvelles Fonctionnalités</h2>
 <h3>:package: Charte graphique</h3>
@@ -126,10 +139,6 @@ li > p {
 <h4>:file_folder: Fichiers impactés</h4>
 <ul>
 <li>docs/charte-graphique.md</li>
-</ul>
-<h4>:ticket: US concernées</h4>
-<ul>
-<li>(aucune US : travail d'initialisation du projet, sans ticket associé)</li>
 </ul>
 </details>
 <h3>:package: Conversion des documents en HTML</h3>
@@ -145,10 +154,6 @@ li > p {
 <li>scripts/md2html.py</li>
 <li>CHANGELOG.html</li>
 <li>docs/charte-graphique.html</li>
-</ul>
-<h4>:ticket: US concernées</h4>
-<ul>
-<li>(aucune US : travail d'initialisation du projet, sans ticket associé)</li>
 </ul>
 </details>
 </details>

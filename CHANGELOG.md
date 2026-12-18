@@ -3,10 +3,32 @@
 - Charte graphique : définition du thème stockage de données pour les pages HTML du projet.
 - Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.
 - Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.
+- Affichage des pages HTML : espaces des mots corrigés et section « US concernées » masquée sans US.
 
 <details><summary>plus d'infos...</summary>
 
 ## :bug: Corrections
+
+### :hammer: Affichage des pages HTML
+
+<details><summary>plus d'infos...</summary>
+
+1. Les mots ne sont plus anormalement espacés dans les pages HTML : les polices d'émoticônes ne captent plus l'espace et les chiffres.
+2. La section « US concernées » n'apparaît plus dans les pages HTML quand aucune US n'est liée à un changement.
+
+#### :file_folder: Fichiers impactés
+
+- docs/charte-graphique.md
+- docs/charte-graphique.html
+- scripts/md2html.py
+- CHANGELOG.html
+- AGENTS.md
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
 
 ### :hammer: Affichage des émoticônes
 

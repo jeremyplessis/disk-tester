@@ -11,8 +11,9 @@ body {
     margin: 0 auto;
     background-color: #F4F7FB;
     color: #1C2833;
-    font-family: "Segoe UI", Roboto, "Segoe UI Emoji", "Noto Color Emoji",
-                 "Apple Color Emoji", sans-serif;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
     font-size: 16px;
     line-height: 1.6;
 }
@@ -174,7 +175,7 @@ li > p {
 <tbody>
 <tr>
 <td style="text-align: left">Corps de texte</td>
-<td style="text-align: left"><code>Segoe UI</code>, <code>Roboto</code>, sans-serif</td>
+<td style="text-align: left"><code>Segoe UI</code>, <code>Roboto</code>, <code>DejaVu Sans</code>, <code>Noto Sans</code>, Arial</td>
 <td style="text-align: left"><code>16px</code></td>
 <td style="text-align: left">Interligne <code>1.6</code> pour le confort</td>
 </tr>
@@ -182,7 +183,7 @@ li > p {
 <td style="text-align: left">Émoticônes</td>
 <td style="text-align: left"><code>Segoe UI Emoji</code>, <code>Noto Color Emoji</code>, <code>Apple Color Emoji</code></td>
 <td style="text-align: left">—</td>
-<td style="text-align: left">Polices de repli déclarées dans <code>font-family</code> pour un affichage garanti 😉</td>
+<td style="text-align: left">Toujours <strong>après</strong> <code>sans-serif</code>, en fin de pile 😉</td>
 </tr>
 <tr>
 <td style="text-align: left">Titres</td>
@@ -198,7 +199,7 @@ li > p {
 </tr>
 </tbody>
 </table>
-<p>💡 <strong>Important</strong> : les polices d'émoticônes doivent être déclarées <strong>à la fin de la pile <code>font-family</code></strong>, juste avant <code>sans-serif</code>. Sans elles, certains systèmes n'ont pas de police de repli et affichent des carrés vides à la place des émoticônes.</p>
+<p>💡 <strong>Important — l'ordre des polices compte</strong> : les polices d'émoticônes doivent être déclarées <strong>après</strong> <code>sans-serif</code>, tout à la fin de la pile <code>font-family</code>. Certaines polices d'émoticônes (comme Noto Color Emoji) contiennent aussi l'espace et les chiffres : si elles sont placées trop tôt, elles « captent » ces caractères et les mots se retrouvent très espacés. Avec des polices de texte sérieuses avant elles, ce problème disparaît, et les émoticônes restent affichées grâce au mécanisme de repli du navigateur.</p>
 <h2>📐 Mise en page</h2>
 <p>La règle la plus importante de cette charte :</p>
 <blockquote>
@@ -248,8 +249,9 @@ body {
     margin: 0 auto;
     background-color: #F4F7FB;
     color: #1C2833;
-    font-family: &quot;Segoe UI&quot;, Roboto, &quot;Segoe UI Emoji&quot;, &quot;Noto Color Emoji&quot;,
-                 &quot;Apple Color Emoji&quot;, sans-serif;
+    font-family: &quot;Segoe UI&quot;, Roboto, &quot;DejaVu Sans&quot;, &quot;Noto Sans&quot;, Arial,
+                 sans-serif, &quot;Segoe UI Emoji&quot;, &quot;Noto Color Emoji&quot;,
+                 &quot;Apple Color Emoji&quot;;
     font-size: 16px;
     line-height: 1.6;
 }
