@@ -5,6 +5,7 @@
 - Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.
 - Affichage des pages HTML : espaces des mots corrigés et section « US concernées » masquée sans US.
 - Codes courts : les :bug:, :hammer: etc. du CHANGELOG s'affichent en émoticônes dans les pages HTML.
+- Gestion par uv : pyproject.toml et uv.lock pour lancer l'outil avec `uv run disk-tester`.
 
 <details><summary>plus d'infos...</summary>
 
@@ -83,6 +84,28 @@
 #### :file_folder: Fichiers impactés
 
 - docs/charte-graphique.md
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
+
+### :package: Gestion par uv
+
+<details><summary>plus d'infos...</summary>
+
+1. Le projet est désormais géré par uv : pyproject.toml décrit l'outil et uv.lock verrouille l'environnement.
+2. La commande `uv run disk-tester` lance l'outil, et `uv sync` reconstruit le venv à l'identique.
+3. Aucune dépendance pip : Tkinter reste fourni par le paquet système python3-tk.
+
+#### :file_folder: Fichiers impactés
+
+- pyproject.toml
+- uv.lock
+- README.md
+- README.html
+- AGENTS.md
 
 #### :ticket: US concernées
 

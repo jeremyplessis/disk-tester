@@ -82,3 +82,23 @@ Points importants :
   autorisées : `add`, `commit`, `branch`, `merge`, `rebase`, etc.
 - ❌ **Interdiction formelle de faire un `push`** (aucune publication vers un
   dépôt distant).
+
+## 🧰 Environnement et commandes
+
+Le projet est géré par **uv** (`pyproject.toml`, `uv.lock`) :
+
+- `uv sync` : crée/met à jour le venv (Python 3 ≥ 3.12, tkinter du système) ;
+- `uv run disk-tester` : lance l'outil ;
+- `uv run python -m unittest discover -s tests` : suite de tests (18 tests,
+  bibliothèque standard uniquement) ;
+- `uv run python scripts/md2html.py` : conversion des `.md` en `.html`.
+
+Tkinter ne s'installe pas par pip : il vient du paquet système `python3-tk`
+(voir la section Prérequis du `README.md`).
+
+## 📚 Documentation
+
+- `README.md` : documentation utilisatrice (à quoi sert l'outil, comment
+  l'utiliser) — à maintenir à jour au fil des modifications.
+- `docs/charte-graphique.md` : charte des documents `.html`.
+- `CHANGELOG.md` : journal des changements (voir la règle dédiée plus haut).
