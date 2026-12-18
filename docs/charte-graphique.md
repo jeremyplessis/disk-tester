@@ -39,8 +39,14 @@ carbone pour le texte, et le bleu baie de serveurs comme couleur dominante.
 | Élément | Police | Taille | Remarque |
 |---|---|---|---|
 | Corps de texte | `Segoe UI`, `Roboto`, sans-serif | `16px` | Interligne `1.6` pour le confort |
+| Émoticônes | `Segoe UI Emoji`, `Noto Color Emoji`, `Apple Color Emoji` | — | Polices de repli déclarées dans `font-family` pour un affichage garanti 😉 |
 | Titres | même police que le corps | `1.4` à `2.2em` | Couleur bleu baie de serveurs |
 | Code | `Consolas`, `Fira Code`, monospace | `0.95em` | Sur fond sombre |
+
+💡 **Important** : les polices d'émoticônes doivent être déclarées **à la fin de
+la pile `font-family`**, juste avant `sans-serif`. Sans elles, certains
+systèmes n'ont pas de police de repli et affichent des carrés vides à la place
+des émoticônes.
 
 ## 📐 Mise en page
 
@@ -105,7 +111,8 @@ body {
     margin: 0 auto;
     background-color: #F4F7FB;
     color: #1C2833;
-    font-family: "Segoe UI", Roboto, sans-serif;
+    font-family: "Segoe UI", Roboto, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji", sans-serif;
     font-size: 16px;
     line-height: 1.6;
 }

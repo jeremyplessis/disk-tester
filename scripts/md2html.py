@@ -40,7 +40,8 @@ body {
     margin: 0 auto;
     background-color: #F4F7FB;
     color: #1C2833;
-    font-family: "Segoe UI", Roboto, sans-serif;
+    font-family: "Segoe UI", Roboto, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji", sans-serif;
     font-size: 16px;
     line-height: 1.6;
 }

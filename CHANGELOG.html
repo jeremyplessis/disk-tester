@@ -11,7 +11,8 @@ body {
     margin: 0 auto;
     background-color: #F4F7FB;
     color: #1C2833;
-    font-family: "Segoe UI", Roboto, sans-serif;
+    font-family: "Segoe UI", Roboto, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji", sans-serif;
     font-size: 16px;
     line-height: 1.6;
 }
@@ -92,8 +93,28 @@ li > p {
 <ul>
 <li>Charte graphique : définition du thème stockage de données pour les pages HTML du projet.</li>
 <li>Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.</li>
+<li>Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.</li>
 </ul>
 <details><summary>plus d'infos...</summary>
+<h2>:bug: Corrections</h2>
+<h3>:hammer: Affichage des émoticônes</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Les émoticônes s'affichent désormais correctement dans les pages HTML, même sur les systèmes sans police d'émoticônes par défaut.</li>
+<li>La charte graphique documente cette règle : les polices d'émoticônes doivent figurer en fin de pile font-family.</li>
+</ol>
+<h4>:file_folder: Fichiers impactés</h4>
+<ul>
+<li>docs/charte-graphique.md</li>
+<li>docs/charte-graphique.html</li>
+<li>scripts/md2html.py</li>
+<li>CHANGELOG.html</li>
+</ul>
+<h4>:ticket: US concernées</h4>
+<ul>
+<li>(aucune US : travail d'initialisation du projet, sans ticket associé)</li>
+</ul>
+</details>
 <h2>:star: Nouvelles Fonctionnalités</h2>
 <h3>:package: Charte graphique</h3>
 <details><summary>plus d'infos...</summary>

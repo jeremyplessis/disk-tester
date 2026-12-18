@@ -2,8 +2,31 @@
 
 - Charte graphique : définition du thème stockage de données pour les pages HTML du projet.
 - Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.
+- Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.
 
 <details><summary>plus d'infos...</summary>
+
+## :bug: Corrections
+
+### :hammer: Affichage des émoticônes
+
+<details><summary>plus d'infos...</summary>
+
+1. Les émoticônes s'affichent désormais correctement dans les pages HTML, même sur les systèmes sans police d'émoticônes par défaut.
+2. La charte graphique documente cette règle : les polices d'émoticônes doivent figurer en fin de pile font-family.
+
+#### :file_folder: Fichiers impactés
+
+- docs/charte-graphique.md
+- docs/charte-graphique.html
+- scripts/md2html.py
+- CHANGELOG.html
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
 
 ## :star: Nouvelles Fonctionnalités
 
