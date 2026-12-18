@@ -4,10 +4,30 @@
 - Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.
 - Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.
 - Affichage des pages HTML : espaces des mots corrigés et section « US concernées » masquée sans US.
+- Codes courts : les :bug:, :hammer: etc. du CHANGELOG s'affichent en émoticônes dans les pages HTML.
 
 <details><summary>plus d'infos...</summary>
 
 ## :bug: Corrections
+
+### :hammer: Codes courts des émoticônes
+
+<details><summary>plus d'infos...</summary>
+
+1. Les codes courts du CHANGELOG (:bug:, :hammer:, :package:…) s'affichent désormais en émoticônes dans les pages HTML.
+2. Un code court inconnu reste affiché tel quel, pour ne jamais altérer un texte.
+
+#### :file_folder: Fichiers impactés
+
+- scripts/md2html.py
+- CHANGELOG.html
+- docs/charte-graphique.html
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
 
 ### :hammer: Affichage des pages HTML
 

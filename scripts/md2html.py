@@ -138,6 +138,33 @@ PAGE = """\
 # Markdown en ligne (gras, italique, code, liens…)
 # ---------------------------------------------------------------------------
 
+# Codes courts façon GitHub (:bug:, :hammer:…) utilisés dans le CHANGELOG,
+# traduits en émoticônes dans les pages HTML.
+CODES_EMOJI = {
+    "bug": "🐛",
+    "hammer": "🔨",
+    "star": "⭐",
+    "package": "📦",
+    "memo": "📝",
+    "pencil": "✏️",
+    "file_folder": "📂",
+    "ticket": "🎫",
+    "bell": "🔔",
+    "wrench": "🔧",
+    "book": "📖",
+    "rocket": "🚀",
+}
+
+
+def _traduit_codes_emoji(texte: str) -> str:
+    """Remplace les codes courts :nom: connus par leur émoticône."""
+    return re.sub(
+        r":([a-z_]+):",
+        lambda m: CODES_EMOJI.get(m.group(1), m.group(0)),
+        texte,
+    )
+
+
 def _ligne_markdown(texte: str) -> str:
     """Transforme les éléments en ligne d'une portion de texte Markdown en HTML."""
     # 1. Les fragments de code `...` sont mis de côté pour ne pas être altérés.
@@ -152,17 +179,20 @@ def _ligne_markdown(texte: str) -> str:
     # 2. Le reste du texte est échappé (caractères <, >, &…).
     texte = html.escape(texte, quote=False)
 
+    # 3. Les codes courts :bug: etc. deviennent des émoticônes.
+    texte = _traduit_codes_emoji(texte)
+
     # 3. Images puis liens, avant le gras et l'italique.
     texte = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)",
                    r'<img src="\2" alt="\1">', texte)
     texte = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)",
                    r'<a href="\2">\1</a>', texte)
 
-    # 4. Gras puis italique.
+    # 5. Gras puis italique.
     texte = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", texte)
     texte = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", texte)
 
-    # 5. Les fragments de code sont remis en place.
+    # 6. Les fragments de code sont remis en place.
     texte = re.sub(r"\x00(\d+)\x00", lambda m: codes[int(m.group(1))], texte)
     return texte
 
