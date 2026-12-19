@@ -89,7 +89,7 @@ Le projet est géré par **uv** (`pyproject.toml`, `uv.lock`) :
 
 - `uv sync` : crée/met à jour le venv (Python 3 ≥ 3.12, tkinter du système) ;
 - `uv run disk-tester` : lance l'outil ;
-- `uv run python -m unittest discover -s tests` : suite de tests (18 tests,
+- `uv run python -m unittest discover -s tests` : suite de tests (28 tests,
   bibliothèque standard uniquement) ;
 - `uv run python scripts/md2html.py` : conversion des `.md` en `.html`.
 

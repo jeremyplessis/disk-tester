@@ -81,7 +81,7 @@ tkinter, épingle le Python système : `uv venv --python /usr/bin/python3`).
 
 ## 🛠️ Pour les développeuresses
 
-- **Tests** : `python3 -m unittest discover -s tests` (27 tests, aucune
+- **Tests** : `python3 -m unittest discover -s tests` (28 tests, aucune
   dépendance externe).
 - **Documents** : chaque `.md` est doublé en `.html` par
   `python3 scripts/md2html.py`, selon la

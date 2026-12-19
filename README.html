@@ -135,7 +135,7 @@ uv run python -m disk_tester  # équivalent</code></pre>
 <p>💡 <code>pyproject.toml</code> et <code>uv.lock</code> verrouillent l'environnement ; <code>uv sync</code> reconstruit le venv à l'identique. Tkinter ne s'installe pas par pip : il vient du paquet système <code>python3-tk</code> (si <code>uv sync</code> choisit un Python sans tkinter, épingle le Python système : <code>uv venv --python /usr/bin/python3</code>).</p>
 <h2>🛠️ Pour les développeuresses</h2>
 <ul>
-<li><strong>Tests</strong> : <code>python3 -m unittest discover -s tests</code> (27 tests, aucune dépendance externe).</li>
+<li><strong>Tests</strong> : <code>python3 -m unittest discover -s tests</code> (28 tests, aucune dépendance externe).</li>
 <li><strong>Documents</strong> : chaque <code>.md</code> est doublé en <code>.html</code> par <code>python3 scripts/md2html.py</code>, selon la <a href="docs/charte-graphique.html">charte graphique</a>. Voir aussi <a href="AGENTS.md">AGENTS.md</a> pour les règles du projet.</li>
 <li><strong>Spécifications</strong> : OpenSpec (<code>openspec/</code>), change initial : <code>dev-initial</code>.</li>
 </ul>

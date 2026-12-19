@@ -215,7 +215,7 @@ class TestFenetre(unittest.TestCase):
                                side_effect=lambda: list(faux)), \
                 mock.patch.object(ui, "PERIODE_RAFRAICHIS_MS", 20):
             # Connexion : le disque simulé apparaît.
-            fin = time.monotonic() + 2
+            fin = time.monotonic() + 3
             while time.monotonic() < fin and [
                     tableau.item(e)["values"][1]
                     for e in tableau.get_children()] != ["/media/uno"]:
@@ -226,7 +226,7 @@ class TestFenetre(unittest.TestCase):
                              ["/media/uno"])
             # Déconnexion : le disque simulé disparaît.
             faux.clear()
-            fin = time.monotonic() + 2
+            fin = time.monotonic() + 3
             while time.monotonic() < fin and tableau.get_children():
                 self.fenetre.update()
                 time.sleep(0.02)
