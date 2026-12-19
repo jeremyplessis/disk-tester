@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal — dev-initial</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>Proposal — dev-initial</h1>
+<h2>Why</h2>
+<p>Le projet disk-tester n'a pas encore d'outil : il faut créer l'application initiale, un outil graphique qui vérifie qu'un disque est utilisable sur toute sa capacité, en écrivant puis relisant des données jusqu'à saturation de l'espace disque.</p>
+<h2>What Changes</h2>
+<ul>
+<li>Création de l'application graphique disk-tester (Python + Tkinter), destination Linux et macOS.</li>
+<li>La fenêtre principale affiche la version de l'outil, au format <code>vAAAAMMJJTHHMM+X.dirty</code> (X = nombre de commits depuis le tag de version, suffixe <code>.dirty</code> si l'arbre a bougé depuis le dernier commit).</li>
+<li>Présentation de la liste des disques connectés à la machine ; l'utilisateurice en choisit un.</li>
+<li>Lancement d'un test de remplissage : écritures avec relecture (pour vérifier que les données sont bien relibales) jusqu'à saturation de l'espace libre du système de fichiers du disque choisi, avec barre de progression à l'écran.</li>
+<li>Toute erreur d'entrée/sortie arrête immédiatement la procédure.</li>
+<li>Les fichiers temporaires écrits sont effacés à la fin du test pour rendre l'espace à l'utilisateurice.</li>
+<li>Présentation d'un bilan final : « Le disque est utilisable sur toute sa capacité » ou « Une erreur a été rencontrée, le disque n'est pas utilisable ».</li>
+</ul>
+<h2>Capabilities</h2>
+<h3>New Capabilities</h3>
+<ul>
+<li><code>interface-principale</code>: la fenêtre de l'outil — affichage de la version, liste des disques, barre de progression et bilan final.</li>
+<li><code>test-remplissage</code>: le test lui-même — écritures avec relecture jusqu'à saturation, arrêt à la moindre erreur d'entrée/sortie, nettoyage des fichiers temporaires.</li>
+</ul>
+<h3>Modified Capabilities</h3>
+<p>_(aucune — première fonctionnalité du projet)_</p>
+<h2>Impact</h2>
+<ul>
+<li>Nouveau code applicatif Python (paquet de l'application, point d'entrée).</li>
+<li>Nouvelle dépendance : Tkinter (bibliothèque standard, présente sur Linux et macOS ; paquet système <code>python3-tk</code> requis sur certaines distributions Linux).</li>
+<li>Détection des disques via le système de fichiers (<code>/proc/mounts</code>, <code>/sys/block</code>, <code>system_profiler</code> selon la plateforme) — pas de dépendance externe pour rester léger.</li>
+<li>Scripts de versioning : calcul de la version depuis les tags git.</li>
+<li>Documentation (<code>README.md</code>) et CHANGELOG à mettre à jour.</li>
+</ul>
+</body>
+</html>

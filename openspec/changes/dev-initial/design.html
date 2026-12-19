@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design — dev-initial</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>Design — dev-initial</h1>
+<h2>Context</h2>
+<p>Projet vierge côté application : seuls existent la documentation (<code>AGENTS.md</code>, <code>docs/charte-graphique.md</code>, <code>CHANGELOG.md</code>) et le convertisseur <code>scripts/md2html.py</code>. Stack imposée : <strong>Python + Tkinter</strong>, destinations <strong>Linux et macOS</strong>. Voir <code>proposal.md</code> pour la motivation.</p>
+<h2>Goals / Non-Goals</h2>
+<p><strong>Goals:</strong></p>
+<ul>
+<li>Une application lancée par un point d'entrée simple (ex. <code>python3 -m disk_tester</code>).</li>
+<li>Architecture sépare strictement logique de test et interface graphique, pour pouvoir tester la logique sans Tkinter.</li>
+<li>Aucune dépendance externe hors bibliothèque standard.</li>
+</ul>
+<p><strong>Non-Goals:</strong></p>
+<ul>
+<li>Tests de performance ou de vitesse du disque (pas de mesure de débit affichée dans cette version).</li>
+<li>Effacement sécurisé / effacement des données existantes du disque : seuls les fichiers temporaires créés par le test sont gérés.</li>
+<li>Disques non montés, partitionnement, formatage.</li>
+<li>Windows.</li>
+</ul>
+<h2>Decisions</h2>
+<h3>1. Structure : paquet <code>disk_tester/</code> avec séparation UI / logique</h3>
+<pre><code>disk_tester/
+├── __main__.py        # point d&#x27;entrée : python3 -m disk_tester
+├── ui.py              # fenêtre Tkinter (liste, progression, bilan)
+├── version.py         # calcul de la version vAAAAMMJJTHHMM+X.dirty
+├── disques.py         # détection des disques montés
+└── test_remplissage.py  # moteur du test (écriture/relecture/saturation)</code></pre>
+<p><em>Alternative écartée</em> : un seul fichier script — plus simple, mais la logique de test serait mélangée à l'UI et difficilement testable.</p>
+<h3>2. Détection des disques : lecture du système, sans dépendance</h3>
+<ul>
+<li><strong>Linux</strong> : analyse de <code>/proc/mounts</code> (périphérique, point de montage, type de système de fichiers), filtrée sur les périphériques blocs réels (<code>/dev/sd*</code>, <code>/dev/nvme*</code>, <code>/dev/mmcblk*</code>…), en excluant les montages virtuels (tmpfs, proc, sysfs…).</li>
+<li><strong>macOS</strong> : analyse de <code>mount</code> (appelé via <code>subprocess</code>), mêmes filtres sur <code>/dev/disk*</code>.</li>
+</ul>
+<p><em>Alternatives écartées</em> : <code>psutil</code> (dépendance externe, contre la règle « bibliothèque standard uniquement ») ; <code>lsblk</code>/<code>diskutil</code> en sous-process (spécifique et fragile, <code>/proc/mounts</code> et <code>mount</code> suffisent).</p>
+<h3>3. Moteur de test : fichiers séquentiels de taille fixe, thread dédié</h3>
+<ul>
+<li>Le test écrit une succession de fichiers temporaires (ex. 256 Mo chacun) dans un dossier dédié à la racine du point de montage choisi, remplis d'un motif pseudo-aléatoire généré une fois (mémoire tampon réutilisée).</li>
+<li>Chaque fichier est relu intégralement juste après son écriture et comparé au motif ; toute divergence est une erreur de données.</li>
+<li>Le test tourne dans un thread séparé ; l'UI Tkinter est tenue à jour via une file (ou <code>after()</code>), pour ne jamais geler la fenêtre.</li>
+<li>La progression est calculée d'après l'espace libre initial (via <code>shutil.disk_usage</code>) et les octets écrits.</li>
+<li>Fin attendue : <code>OSError</code>/<code>OSError.errno == ENOSPC</code> (Linux et macOS) quand l'espace est épuisé → succès du test. Toute autre <code>OSError</code> ou divergence de relecture → arrêt immédiat → échec.</li>
+<li>Nettoyage dans un bloc <code>finally</code> : suppression du dossier temporaire et de son contenu, résultat rapporté même en cas d'erreur.</li>
+</ul>
+<p><em>Alternatives écartées</em> : un seul fichier géant écrit en continu (moins d'objets, mais progression moins lisible et relecture plus lourde en mémoire) ; <code>os.fsfync</code> systématique (coût élevé ; un <code>flush</code> + <code>fsync</code> par fichier suffit à forcer l'écriture réelle).</p>
+<h3>4. Version : déduite de git au lancement</h3>
+<p><code>version.py</code> interroge <code>git describe --tags --long --dirty</code> (via <code>subprocess</code>) et reformate la sortie en <code>vAAAAMMJJTHHMM+X.dirty</code> :</p>
+<ul>
+<li>tag <code>v20260101120000</code> + 3 commits → <code>v20260101120000+3</code> ;</li>
+<li><code>--dirty</code> → suffixe <code>.dirty</code> ;</li>
+<li>sans tag : horodatage du dernier commit (<code>git log -1 --format=%cI</code>) ;</li>
+<li>hors dépôt git ou git absent : version de secours <code>inconnue</code>.</li>
+</ul>
+<p><em>Alternative écartée</em> : version figée dans un fichier — contredirait l'exigence de format dérivé de git.</p>
+<h3>5. UI : Tkinter de base, charte documentaire seulement</h3>
+<p>La fenêtre utilise les widgets Tkinter standard (Listbox, ttk.Progressbar, Labels). La charte graphique du projet (<code>docs/charte-graphique.md</code>) s'applique aux documents HTML générés, pas à l'application elle-même ; l'UI reste sobre.</p>
+<h2>Risks / Trade-offs</h2>
+<ul>
+<li>[Le test sature réellement le disque : l'utilisatrice ne peut rien écrire d'autre pendant le test] → avertir dans l'interface avant le lancement et nettoyer systématiquement dans <code>finally</code>.</li>
+<li>[Écriture de fichiers de test sur un disque système presque plein] → l'utilisateurice choisit explicitement le disque ; confirmation du disque cible affichée dans la fenêtre.</li>
+<li>[<code>/proc/mounts</code> indisponible ou format inattendu] → dégradation propre : liste vide + message, pas de crash.</li>
+<li>[Tkinter absent (python3-tk non installé sur certaines distributions)] → message d'erreur clair à l'import, documenté dans le README.</li>
+<li>[Bench faux espoir : le cache système pourrait fausser la relecture] → relecture après <code>flush</code>+<code>fsync</code> du fichier écrit ; le motif étant comparé intégralement, une donnée non écrite serait détectée (fsync force la sortie du cache).</li>
+</ul>
+<h2>Migration Plan</h2>
+<p>Sans objet (création initiale) : aucun déploiement, rollback = suppression du paquet <code>disk_tester/</code>.</p>
+<h2>Open Questions</h2>
+<p>_(aucune)_</p>
+</body>
+</html>
