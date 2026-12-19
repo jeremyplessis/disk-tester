@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>Tasks</h1>
+<h2>1. Lanceur macOS</h2>
+<ul>
+<li>☐ 1.1 Créer <code>Disk-tester.command</code> à la racine du projet, d'après la logique du lanceur KPI.command : localisation et installation automatique d'uv, <code>uv sync</code> systématique, mise à jour du code (désactivable avec <code>DISK_TESTER_SANS_MISE_A_JOUR=1</code>), lancement de <code>.venv/bin/disk-tester</code>, fenêtre maintenue ouverte ; vérifier : <code>bash -n Disk-tester.command</code> ne signale aucune erreur de syntaxe.</li>
+<li>☐ 1.2 Rendre le fichier exécutable (mode <code>100755</code>) ; vérifier : <code>git ls-files -s Disk-tester.command</code>.</li>
+</ul>
+<h2>2. Rafraîchissement de la liste des disques</h2>
+<ul>
+<li>☐ 2.1 Dans <code>ui.py</code>, ajouter la boucle de sondage (<code>PERIODE_RAFRAICHIS_MS = 2000</code>) qui reconstruit le tableau uniquement quand la liste des disques montés a changé, en conservant la sélection par point de montage ou en l'effaçant si le disque a disparu ; première vérification immédiate (<code>after(0)</code>).</li>
+<li>☐ 2.2 Ajouter le test d'intégration du rafraîchissement à chaud (connexion puis déconnexion d'un disque simulé, détection accélérée et simulée) ; vérifier : <code>python -m unittest tests.test_ui</code>.</li>
+</ul>
+<h2>3. Détection des disques</h2>
+<ul>
+<li>☐ 3.1 Dans <code>disques.py</code>, reconnaître le format Linux de la sortie de <code>mount</code> (« dev on point type fs (options) ») en plus du format macOS, pour que <code>/</code> et <code>/boot/efi</code> restent exclus même sans <code>/proc/mounts</code> lisible.</li>
+<li>☐ 3.2 Ajouter le test unitaire <code>test_sortie_mount_linux</code> (exclusion de <code>/</code> et <code>/boot/efi</code>, conservation du disque de données) ; vérifier : <code>python -m unittest tests.test_disques</code>.</li>
+<li>☐ 3.3 Rendre hermétiques les tests d'interface : détection simulée dans <code>setUp</code>, plus aucune dépendance aux disques réellement montés.</li>
+</ul>
+<h2>4. Documentation et conformité</h2>
+<ul>
+<li>☐ 4.1 Mettre à jour <code>README.md</code> : section du lanceur macOS (<code>Disk-tester.command</code>), mention du rafraîchissement automatique, nombre de tests ; régénérer <code>README.html</code> via <code>scripts/md2html.py</code>.</li>
+<li>☐ 4.2 Vérifier la conformité aux scénarios des deltas de spec (<code>lancement-macos</code>, <code>interface-principale</code>) ; vérifier : revue point par point.</li>
+</ul>
+</body>
+</html>
