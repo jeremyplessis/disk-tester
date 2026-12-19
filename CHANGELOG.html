@@ -94,6 +94,7 @@ li > p {
 <ul>
 <li>Lanceur macOS : Disk-tester.command à double-clic installe uv, synchronise l'environnement et ouvre l'outil.</li>
 <li>Liste des disques : rafraîchie automatiquement à chaque connexion ou déconnexion d'un périphérique.</li>
+<li>Détection des disques : la sortie de la commande <code>mount</code> au format Linux est désormais bien analysée, les disques système <code>/</code> et <code>/boot/efi</code> n'apparaissent plus par erreur.</li>
 <li>Charte graphique : définition du thème stockage de données pour les pages HTML du projet.</li>
 <li>Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.</li>
 <li>Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.</li>
@@ -128,6 +129,22 @@ li > p {
 <li>tests/test_ui.py</li>
 <li>README.md</li>
 <li>README.html</li>
+</ul>
+</details>
+<h3>🐛 Détection des disques</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Quand <code>/proc/mounts</code> n'est pas lisible, la sortie de la commande <code>mount</code> au format Linux (« dev on point type fs (options) ») était analysée comme du format macOS : le point de montage devenait « / type xfs » et échappait à l'exclusion du disque système.</li>
+<li>L'analyse reconnaît désormais les deux formats de <code>mount</code> : <code>/</code> et <code>/boot/efi</code> n'apparaissent plus dans la liste.</li>
+<li>Les tests d'interface simulent la détection : ils ne dépendent plus des disques réellement montés sur la machine qui les exécute.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>disk_tester/disques.py</li>
+<li>tests/test_disques.py</li>
+<li>tests/test_ui.py</li>
+<li>CHANGELOG.md</li>
+<li>CHANGELOG.html</li>
 </ul>
 </details>
 <h2>🐛 Corrections</h2>

@@ -25,6 +25,13 @@ class TestFenetre(unittest.TestCase):
     def setUp(self):
         if not os.environ.get("DISPLAY"):
             self.skipTest("aucun affichage disponible")
+        # Détection de disques simulée : les tests ne dépendent pas des
+        # disques réellement montés sur la machine qui les exécute.
+        patch = mock.patch.object(
+            ui.disques, "liste_disques",
+            return_value=[("/dev/sda1", "/mnt/donnees", "ext4")])
+        patch.start()
+        self.addCleanup(patch.stop)
         self.fenetre = ui.fenetre_principale()
         self.addCleanup(self.fenetre.destroy)
         self.fenetre.update()
@@ -209,7 +216,9 @@ class TestFenetre(unittest.TestCase):
                 mock.patch.object(ui, "PERIODE_RAFRAICHIS_MS", 20):
             # Connexion : le disque simulé apparaît.
             fin = time.monotonic() + 2
-            while time.monotonic() < fin and len(tableau.get_children()) != 1:
+            while time.monotonic() < fin and [
+                    tableau.item(e)["values"][1]
+                    for e in tableau.get_children()] != ["/media/uno"]:
                 self.fenetre.update()
                 time.sleep(0.02)
             self.assertEqual([tableau.item(e)["values"][1]
