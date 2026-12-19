@@ -1,12 +1,48 @@
 # A venir
 
+- Lanceur macOS et liste des disques dynamique : double-clic sous macOS, liste rafraîchie à chaud, `/` et `/boot/efi` exclus même via `mount`.
 - Charte graphique : définition du thème stockage de données pour les pages HTML du projet.
 - Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.
 - Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.
 - Affichage des pages HTML : espaces des mots corrigés et section « US concernées » masquée sans US.
 - Codes courts : les :bug:, :hammer: etc. du CHANGELOG s'affichent en émoticônes dans les pages HTML.
+- Gestion par uv : pyproject.toml et uv.lock pour lancer l'outil avec `uv run disk-tester`.
 
 <details><summary>plus d'infos...</summary>
+
+## :star: Nouvelles Fonctionnalités
+
+### :package: Lanceur macOS et liste des disques dynamique
+
+<details><summary>plus d'infos...</summary>
+
+1. L'outil se lance d'un double-clic dans le Finder sous macOS : `Disk-tester.command` installe uv s'il manque, synchronise l'environnement et ouvre la fenêtre.
+2. La liste des disques se met à jour toute seule quand un périphérique est branché ou débranché ; le disque choisi reste sélectionné s'il reste branché.
+3. Les disques système (`/`, `/boot/efi`) n'apparaissent plus par erreur quand la détection passe par la commande `mount`.
+
+#### :file_folder: Fichiers impactés
+
+- Disk-tester.command
+- disk_tester/disques.py
+- disk_tester/ui.py
+- tests/test_disques.py
+- tests/test_ui.py
+- README.md
+- README.html
+- AGENTS.md
+- openspec/specs/interface-principale/spec.md
+- openspec/specs/interface-principale/spec.html
+- openspec/specs/lancement-macos/spec.md
+- openspec/specs/lancement-macos/spec.html
+- openspec/specs/test-remplissage/spec.md
+- openspec/specs/test-remplissage/spec.html
+- openspec/changes/archive/2026-12-19-premier-dev/
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
 
 ## :bug: Corrections
 
@@ -83,6 +119,28 @@
 #### :file_folder: Fichiers impactés
 
 - docs/charte-graphique.md
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
+
+### :package: Gestion par uv
+
+<details><summary>plus d'infos...</summary>
+
+1. Le projet est désormais géré par uv : pyproject.toml décrit l'outil et uv.lock verrouille l'environnement.
+2. La commande `uv run disk-tester` lance l'outil, et `uv sync` reconstruit le venv à l'identique.
+3. Aucune dépendance pip : Tkinter reste fourni par le paquet système python3-tk.
+
+#### :file_folder: Fichiers impactés
+
+- pyproject.toml
+- uv.lock
+- README.md
+- README.html
+- AGENTS.md
 
 #### :ticket: US concernées
 

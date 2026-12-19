@@ -1,0 +1,22 @@
+[project]
+name = "disk-tester"
+version = "0.0.0"
+description = "Outil de test et de vérification des lectures et écritures d'un système de fichier, jusqu'à saturation de l'espace disque"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "Jérémy Plessis" }]
+dependencies = [
+    # Aucune dépendance externe : Tkinter est fourni par le système
+    # (python3-tk sous Debian/Ubuntu ; inclus sous macOS).
+]
+
+[project.scripts]
+disk-tester = "disk_tester.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["disk_tester"]

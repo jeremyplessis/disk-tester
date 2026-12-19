@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasks</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>Tasks</h1>
+<h2>1. Squelette applicatif et version</h2>
+<ul>
+<li>☒ 1.1 Créer le paquet <code>disk_tester/</code> (<code>__init__.py</code>, <code>__main__.py</code>) avec un point d'entrée qui affiche la fenêtre vide ; vérifier : <code>python3 -m disk_tester</code> ouvre une fenêtre sans erreur.</li>
+<li>☒ 1.2 Implémenter <code>version.py</code> : parsing de <code>git describe --tags --long --dirty</code>, secours sur l'horodatage du dernier commit, valeur <code>inconnue</code> hors dépôt ; vérifier : tests unitaires sur le formatage <code>vAAAAMMJJTHHMM+X.dirty</code>.</li>
+<li>☒ 1.3 Afficher la version dans un bandeau de la fenêtre principale ; vérifier : la version visible au lancement correspond à la sortie de <code>git describe</code>.</li>
+</ul>
+<h2>2. Détection des disques</h2>
+<ul>
+<li>☒ 2.1 Implémenter <code>disques.py</code> : lecture de <code>/proc/mounts</code> (Linux) et de <code>mount</code> (macOS), filtrage des périphériques blocs et des montages virtuels ; vérifier : tests unitaires avec des extraits de <code>/proc/mounts</code> et de sortie <code>mount</code>.</li>
+<li>☒ 2.2 Afficher la liste des disques (périphérique + point de montage) dans la fenêtre, sélection d'un seul disque, test refusé sans sélection ; vérifier : la liste reflète <code>mount</code> sur la machine de test.</li>
+</ul>
+<h2>3. Moteur de test de remplissage</h2>
+<ul>
+<li>☒ 3.1 Implémenter <code>test_remplissage.py</code> : génération du motif, écriture de fichiers de 256 Mo avec <code>flush</code>+<code>fsync</code>, relecture et comparaison intégrale ; vérifier : test unitaire sur un petit fichier dans un dossier temporaire (<code>tmp_path</code>).</li>
+<li>☒ 3.2 Gérer la fin par saturation (errno ENOSPC = succès) et l'arrêt immédiat sur toute autre erreur E/S ou divergence de relecture ; vérifier : tests unitaires simulant ENOSPC et une donnée corrompue.</li>
+<li>☒ 3.3 Nettoyage systématique des fichiers temporaires dans un <code>finally</code>, espace libre restitué ; vérifier : test unitaire assertant la disparition du dossier temporaire même en cas d'erreur.</li>
+</ul>
+<h2>4. Intégration interface</h2>
+<ul>
+<li>☒ 4.1 Exécuter le moteur dans un thread, mise à jour de la barre de progression (rapport octets écrits / espace libre initial) et du bilan sans geler l'UI ; vérifier : la fenêtre reste réactive pendant un test sur dossier temporaire.</li>
+<li>☒ 4.2 Afficher le bilan final exact : « Le disque est utilisable sur toute sa capacité » ou « Une erreur a été rencontrée, le disque n'est pas utilisable » ; vérifier : tests unitaires du formatage du bilan selon le résultat du moteur.</li>
+<li>☒ 4.3 Afficher sous la barre de progression une estimation du temps restant (indéterminée au tout début) ; vérifier : tests unitaires du formatage des durées et de la progression à 3 valeurs.</li>
+<li>☒ 4.4 Afficher un indicateur de vie : 3 diodes qui clignotent pendant le test, barre qui roule sur stagnation, diodes fixées (vert/rouge) à la fin ; vérifier : tests d'intégration UI avec moteur simulé.</li>
+</ul>
+<h2>5. Documentation et conformité</h2>
+<ul>
+<li>☒ 5.1 Rédiger <code>README.md</code> (à quoi sert l'outil, prérequis dont <code>python3-tk</code>, lancement, avertissement saturation) et le convertir en HTML via <code>scripts/md2html.py</code> ; vérifier : <code>python3 scripts/md2html.py</code> génère <code>README.html</code> conforme à la charte.</li>
+<li>☒ 5.2 Vérifier la conformité aux specs du change (scénarios interface-principale et test-remplissage) ; vérifier : revue point par point des scénarios.</li>
+</ul>
+<h2>Workflow follow-up</h2>
+<ul>
+<li>Commit de la spécification puis de l'implémentation (skill <code>redaction-commit</code>, sans suffixe <code>@us</code>).</li>
+<li>Tests automatisés (pytest) puis test manuel par l'utilisateurice.</li>
+<li>Archivage du change (<code>openspec-archive-change</code>), <code>openspec validate --specs --strict</code>, mise à jour du <code>CHANGELOG.md</code> (skill <code>redaction-changelog</code>), commit, push par l'utilisateurice, MR vers <code>develop</code>, nettoyage de la branche.</li>
+</ul>
+</body>
+</html>

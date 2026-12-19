@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lancement-macos Specification</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>lancement-macos Specification</h1>
+<h2>Purpose</h2>
+<p>Définit le comportement du lanceur macOS de disk-tester : lancer l'outil d'un double-clic dans le Finder, en préparant automatiquement l'environnement (uv, venv, code à jour), sans manipulation en ligne de commande.</p>
+<h2>Requirements</h2>
+<h3>Requirement: Lancement par double-clic</h3>
+<p>Double-cliquer sur <code>Disk-tester.command</code> à la racine du projet, dans le Finder, doit (MUST) ouvrir l'application disk-tester. Le terminal doit (MUST) rester ouvert après la fermeture de l'application pour que les éventuels messages restent lisibles.</p>
+<h4>Scenario: Double-clic dans le Finder</h4>
+<ul>
+<li><strong>WHEN</strong> l'utilisateurice double-clique sur <code>Disk-tester.command</code> dans le Finder</li>
+<li><strong>THEN</strong> l'application disk-tester s'ouvre</li>
+</ul>
+<h4>Scenario: Terminal maintenu ouvert</h4>
+<ul>
+<li><strong>WHEN</strong> l'application est fermée</li>
+<li><strong>THEN</strong> la fenêtre du terminal reste ouverte et invite à appuyer sur Entrée pour la fermer</li>
+</ul>
+<h3>Requirement: Préparation automatique de l'environnement</h3>
+<p>À chaque lancement, le lanceur doit (MUST) préparer l'environnement : uv est installé automatiquement s'il est absent, puis <code>uv sync</code> est exécuté — il reconstruit le venv si le dossier du projet a été déplacé ou renommé. En cas d'échec, un message clair est affiché et la fenêtre reste ouverte.</p>
+<h4>Scenario: uv absent et connexion disponible</h4>
+<ul>
+<li><strong>WHEN</strong> le lanceur démarre sur une machine où uv n'est pas installé</li>
+<li><strong>THEN</strong> uv est installé automatiquement et le lancement se poursuit</li>
+</ul>
+<h4>Scenario: uv absent sans connexion</h4>
+<ul>
+<li><strong>WHEN</strong> uv n'est pas installé et que la connexion réseau échoue</li>
+<li><strong>THEN</strong> un message explique l'installation manuelle et invite à relancer <code>Disk-tester.command</code> une fois la connexion rétablie</li>
+</ul>
+<h4>Scenario: venv à reconstruire</h4>
+<ul>
+<li><strong>WHEN</strong> le dossier du projet a été déplacé ou renommé depuis le dernier lancement</li>
+<li><strong>THEN</strong> <code>uv sync</code> reconstruit le venv et l'application démarre</li>
+</ul>
+<h3>Requirement: Mise à jour automatique du code</h3>
+<p>Avant le lancement, le code doit (MUST) être mis à jour depuis la branche suivie si le dépôt distant a avancé (fusion rapide uniquement) ; en cas d'échec du pull, le lancement se poursuit avec le code actuel, après un message d'attention. La mise à jour est désactivable en définissant <code>DISK_TESTER_SANS_MISE_A_JOUR=1</code>.</p>
+<h4>Scenario: Dépôt distant en avance</h4>
+<ul>
+<li><strong>WHEN</strong> le lancement démarre et que la branche suivie a des commits non récupérés sur le dépôt distant</li>
+<li><strong>THEN</strong> le code est mis à jour par fusion rapide avant le lancement</li>
+</ul>
+<h4>Scenario: Mise à jour impossible</h4>
+<ul>
+<li><strong>WHEN</strong> la fusion rapide échoue (modifications locales par exemple)</li>
+<li><strong>THEN</strong> un message d'attention est affiché et le lancement se poursuit avec le code actuel</li>
+</ul>
+<h4>Scenario: Mise à jour désactivée</h4>
+<ul>
+<li><strong>WHEN</strong> <code>DISK_TESTER_SANS_MISE_A_JOUR=1</code> est défini avant le lancement</li>
+<li><strong>THEN</strong> aucune opération git de mise à jour n'est tentée</li>
+</ul>
+</body>
+</html>

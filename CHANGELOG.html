@@ -92,13 +92,42 @@ li > p {
 <body>
 <h1>A venir</h1>
 <ul>
+<li>Lanceur macOS et liste des disques dynamique : double-clic sous macOS, liste rafraîchie à chaud, <code>/</code> et <code>/boot/efi</code> exclus même via <code>mount</code>.</li>
 <li>Charte graphique : définition du thème stockage de données pour les pages HTML du projet.</li>
 <li>Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.</li>
 <li>Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.</li>
 <li>Affichage des pages HTML : espaces des mots corrigés et section « US concernées » masquée sans US.</li>
 <li>Codes courts : les 🐛, 🔨 etc. du CHANGELOG s'affichent en émoticônes dans les pages HTML.</li>
+<li>Gestion par uv : pyproject.toml et uv.lock pour lancer l'outil avec <code>uv run disk-tester</code>.</li>
 </ul>
 <details><summary>plus d'infos...</summary>
+<h2>⭐ Nouvelles Fonctionnalités</h2>
+<h3>📦 Lanceur macOS et liste des disques dynamique</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>L'outil se lance d'un double-clic dans le Finder sous macOS : <code>Disk-tester.command</code> installe uv s'il manque, synchronise l'environnement et ouvre la fenêtre.</li>
+<li>La liste des disques se met à jour toute seule quand un périphérique est branché ou débranché ; le disque choisi reste sélectionné s'il reste branché.</li>
+<li>Les disques système (<code>/</code>, <code>/boot/efi</code>) n'apparaissent plus par erreur quand la détection passe par la commande <code>mount</code>.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>Disk-tester.command</li>
+<li>disk_tester/disques.py</li>
+<li>disk_tester/ui.py</li>
+<li>tests/test_disques.py</li>
+<li>tests/test_ui.py</li>
+<li>README.md</li>
+<li>README.html</li>
+<li>AGENTS.md</li>
+<li>openspec/specs/interface-principale/spec.md</li>
+<li>openspec/specs/interface-principale/spec.html</li>
+<li>openspec/specs/lancement-macos/spec.md</li>
+<li>openspec/specs/lancement-macos/spec.html</li>
+<li>openspec/specs/test-remplissage/spec.md</li>
+<li>openspec/specs/test-remplissage/spec.html</li>
+<li>openspec/changes/archive/2026-12-19-premier-dev/</li>
+</ul>
+</details>
 <h2>🐛 Corrections</h2>
 <h3>🔨 Codes courts des émoticônes</h3>
 <details><summary>plus d'infos...</summary>
@@ -153,6 +182,22 @@ li > p {
 <h4>📂 Fichiers impactés</h4>
 <ul>
 <li>docs/charte-graphique.md</li>
+</ul>
+</details>
+<h3>📦 Gestion par uv</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Le projet est désormais géré par uv : pyproject.toml décrit l'outil et uv.lock verrouille l'environnement.</li>
+<li>La commande <code>uv run disk-tester</code> lance l'outil, et <code>uv sync</code> reconstruit le venv à l'identique.</li>
+<li>Aucune dépendance pip : Tkinter reste fourni par le paquet système python3-tk.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>pyproject.toml</li>
+<li>uv.lock</li>
+<li>README.md</li>
+<li>README.html</li>
+<li>AGENTS.md</li>
 </ul>
 </details>
 <h3>📦 Conversion des documents en HTML</h3>

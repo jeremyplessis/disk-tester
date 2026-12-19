@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>Proposal</h1>
+<h2>Why</h2>
+<p>L'outil se lance aujourd'hui uniquement en ligne de commande (<code>uv run disk-tester</code>) : sur macOS, il n'existe pas de point d'entrée accessible en double-clic pour une personne qui découvre le projet. Par ailleurs, la liste des disques est figée à l'ouverture de la fenêtre : un périphérique branché ou débranché en cours d'utilisation n'apparaît (ou disparaît) pas. Enfin, un défaut d'analyse de la sortie de <code>mount</code> au format Linux faisait remonter les disques système (<code>/</code>, <code>/boot/efi</code>) dans la liste, avec le risque de saturer le disque système. ⚠️</p>
+<h2>What Changes</h2>
+<ul>
+<li>Ajout d'un lanceur <code>Disk-tester.command</code> à la racine du projet : double-clic dans le Finder, installation automatique d'uv si absent, synchronisation de l'environnement (<code>uv sync</code>), mise à jour du code (désactivable avec <code>DISK_TESTER_SANS_MISE_A_JOUR=1</code>), puis lancement de l'outil.</li>
+<li>La liste des disques de la fenêtre principale est rafraîchie automatiquement quand un périphérique est branché ou débranché (sondage toutes les 2 s), en conservant la sélection si le disque choisi reste branché.</li>
+<li>La sortie de la commande <code>mount</code> au format Linux est désormais correctement analysée : <code>/</code> et <code>/boot/efi</code> sont exclus même quand <code>/proc/mounts</code> n'est pas lisible.</li>
+</ul>
+<h2>Capabilities</h2>
+<h3>New Capabilities</h3>
+<ul>
+<li><code>lancement-macos</code> : lancement de l'outil sous macOS d'un double-clic, avec préparation automatique de l'environnement (uv, venv, mise à jour du code).</li>
+</ul>
+<h3>Modified Capabilities</h3>
+<ul>
+<li><code>interface-principale</code> : la liste des disques n'est plus figée à l'ouverture (rafraîchissement à chaud, sélection conservée) et l'exclusion des disques système est garantie même via la sortie de <code>mount</code>.</li>
+</ul>
+</body>
+</html>
