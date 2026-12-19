@@ -1,5 +1,9 @@
 # A venir
 
+*Aucune modification en attente de publication pour le moment.*
+
+<details><summary>:floppy_disk: v20261219T1146 - floppy_disk</summary>
+
 - Lanceur macOS et liste des disques dynamique : double-clic sous macOS, liste rafraîchie à chaud, `/` et `/boot/efi` exclus même via `mount`.
 - Charte graphique : définition du thème stockage de données pour les pages HTML du projet.
 - Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.
@@ -166,6 +170,8 @@
 #### :ticket: US concernées
 
 - (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
 
 </details>
 
