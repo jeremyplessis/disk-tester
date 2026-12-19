@@ -11,8 +11,8 @@ intégral des fichiers temporaires.
 
 ### Requirement: Écritures avec relecture
 
-Le test écrit des données temporaires sur le système de fichiers du disque
-choisi et relit chaque donnée écrite pour vérifier qu'elle est identique à ce
+Le test doit (MUST) écrire des données temporaires sur le système de fichiers
+du disque choisi et relire chaque donnée écrite pour vérifier qu'elle est identique à ce
 qui a été écrit. Les écritures se poursuivent jusqu'à saturation de l'espace
 libre du système de fichiers.
 
@@ -30,7 +30,8 @@ libre du système de fichiers.
 
 ### Requirement: Saturation de l'espace libre
 
-Le test remplit l'espace libre du système de fichiers jusqu'à saturation.
+Le test doit (MUST) remplir l'espace libre du système de fichiers jusqu'à
+saturation.
 Lorsque le système signale qu'il n'y a plus d'espace disponible alors que
 toutes les écritures et relectures précédentes ont réussi, le test est
 considéré comme ayant atteint son objectif.
@@ -45,7 +46,7 @@ considéré comme ayant atteint son objectif.
 ### Requirement: Arrêt à la moindre erreur d'entrée/sortie
 
 Toute erreur d'entrée/sortie autre que la saturation attendue (erreur
-d'écriture, erreur de lecture, données corrompues) arrête immédiatement la
+d'écriture, erreur de lecture, données corrompues) doit (MUST) arrêter immédiatement la
 procédure de test.
 
 #### Scenario: Erreur d'écriture inattendue
@@ -57,7 +58,7 @@ procédure de test.
 ### Requirement: Nettoyage des fichiers temporaires
 
 Quelle que soit l'issue du test (succès ou erreur), tous les fichiers
-temporaires écrits pendant le test sont effacés du disque afin de rendre
+temporaires écrits pendant le test doivent (MUST) être effacés du disque afin de rendre
 l'espace libre à l'utilisateurice.
 
 #### Scenario: Nettoyage après succès

@@ -95,7 +95,7 @@ li > p {
 <p>Définit le comportement de la fenêtre principale de disk-tester : affichage de la version de l'outil, choix du disque à tester, suivi de la progression du test et présentation du bilan final.</p>
 <h2>Requirements</h2>
 <h3>Requirement: Affichage de la version</h3>
-<p>La fenêtre principale affiche, dès son ouverture, la version de l'outil au format <code>vAAAAMMJJTHHMM+X.dirty</code>, où <code>AAAAMMJJTHHMM</code> est l'horodatage du dernier tag de version <code>v*</code> du dépôt git, <code>X</code> le nombre de commits depuis ce tag, et le suffixe <code>.dirty</code> n'apparaît que si l'arbre de travail a des modifications non commitées.</p>
+<p>La fenêtre principale doit (MUST) afficher, dès son ouverture, la version de l'outil au format <code>vAAAAMMJJTHHMM+X.dirty</code>, où <code>AAAAMMJJTHHMM</code> est l'horodatage du dernier tag de version <code>v*</code> du dépôt git, <code>X</code> le nombre de commits depuis ce tag, et le suffixe <code>.dirty</code> n'apparaît que si l'arbre de travail a des modifications non commitées.</p>
 <h4>Scenario: Version sur un dépôt taggé et propre</h4>
 <ul>
 <li><strong>WHEN</strong> l'outil est lancé dans un dépôt dont le dernier tag est <code>v20260101120000</code>, avec 3 commits depuis ce tag et un arbre propre</li>
@@ -112,7 +112,7 @@ li > p {
 <li><strong>THEN</strong> la version affichée utilise l'horodatage du commit le plus récent à la place de l'horodatage de tag</li>
 </ul>
 <h3>Requirement: Liste des disques connectés</h3>
-<p>La fenêtre principale présente la liste des disques connectés à la machine, avec pour chacun un identifiant lisible (nom de périphérique et point de montage). L'utilisateurice sélectionne exactement un disque dans cette liste avant de pouvoir lancer un test.</p>
+<p>La fenêtre principale doit (MUST) présenter la liste des disques connectés à la machine, avec pour chacun un identifiant lisible (nom de périphérique et point de montage), et n'y faire figurer que les disques réels testables. L'utilisateurice sélectionne exactement un disque dans cette liste avant de pouvoir lancer un test.</p>
 <h4>Scenario: Affichage des disques</h4>
 <ul>
 <li><strong>WHEN</strong> la fenêtre principale s'ouvre</li>
@@ -123,13 +123,40 @@ li > p {
 <li><strong>WHEN</strong> un disque est monté à la racine (<code>/</code>) du système</li>
 <li><strong>THEN</strong> il n'apparaît pas dans la liste : le test ne doit jamais pouvoir s'y lancer (saturer le disque système rendrait la machine inutilisable)</li>
 </ul>
+<h4>Scenario: Disques système exclus via la sortie de mount</h4>
+<ul>
+<li><strong>WHEN</strong> la détection s'appuie sur la sortie de <code>mount</code> au format Linux (« périphérique on point type système (options) »)</li>
+<li><strong>THEN</strong> les disques montés sur <code>/</code> et <code>/boot/efi</code> n'apparaissent pas dans la liste, et le point de montage comme le type de système de fichiers sont correctement identifiés</li>
+</ul>
 <h4>Scenario: Lancement sans disque choisi</h4>
 <ul>
 <li><strong>WHEN</strong> l'utilisateurice tente de lancer un test sans avoir sélectionné de disque</li>
 <li><strong>THEN</strong> le test ne démarre pas et un message invite à choisir un disque</li>
 </ul>
+<h3>Requirement: Rafraîchissement de la liste des disques</h3>
+<p>La liste des disques de la fenêtre principale doit (MUST) se mettre à jour automatiquement quand un périphérique est branché ou débranché, sans être figée à l'ouverture ni imposer de relancer l'outil. Si le disque sélectionné reste branché, la sélection est conservée ; sinon elle est effacée, pour ne jamais pouvoir lancer un test sur un disque disparu.</p>
+<h4>Scenario: Branchement d'un périphérique</h4>
+<ul>
+<li><strong>WHEN</strong> un périphérique est branché et monté pendant que la fenêtre est ouverte</li>
+<li><strong>THEN</strong> il apparaît dans la liste sans action de l'utilisateurice</li>
+</ul>
+<h4>Scenario: Débranchement d'un périphérique</h4>
+<ul>
+<li><strong>WHEN</strong> un périphérique est débranché pendant que la fenêtre est ouverte</li>
+<li><strong>THEN</strong> il disparaît de la liste sans action de l'utilisateurice</li>
+</ul>
+<h4>Scenario: Sélection conservée</h4>
+<ul>
+<li><strong>WHEN</strong> la liste se rafraîchit alors que le disque sélectionné est toujours monté</li>
+<li><strong>THEN</strong> la sélection est conservée sur ce disque</li>
+</ul>
+<h4>Scenario: Sélection effacée</h4>
+<ul>
+<li><strong>WHEN</strong> la liste se rafraîchit alors que le disque sélectionné n'est plus monté</li>
+<li><strong>THEN</strong> la sélection est effacée et le libellé du disque cible disparaît</li>
+</ul>
 <h3>Requirement: Suivi de la progression du test</h3>
-<p>Pendant toute la durée du test, une barre de progression visible reflète la part de l'espace disque déjà testée, et une estimation du temps restant est affichée sous la barre. L'interface reste réactive pendant le test.</p>
+<p>Pendant toute la durée du test, une barre de progression visible doit (MUST) refléter la part de l'espace disque déjà testée, et une estimation du temps restant est affichée sous la barre. L'interface reste réactive pendant le test.</p>
 <h4>Scenario: Progression visible</h4>
 <ul>
 <li><strong>WHEN</strong> un test de remplissage est en cours</li>
@@ -146,7 +173,7 @@ li > p {
 <li><strong>THEN</strong> aucune estimation chiffrée n'est affichée (elle est encore indéterminée)</li>
 </ul>
 <h3>Requirement: Indicateur de vie</h3>
-<p>Pendant toute la durée du test, trois diodes clignotent et la barre de progression roule quand la progression stagne, pour que l'utilisateurice ne pense pas que l'application est bloquée. À la fin du test, les diodes se fixent (vertes en succès, rouges en erreur) et la barre s'arrête.</p>
+<p>Pendant toute la durée du test, trois diodes doivent (MUST) clignoter et la barre de progression roule quand la progression stagne, pour que l'utilisateurice ne pense pas que l'application est bloquée. À la fin du test, les diodes se fixent (vertes en succès, rouges en erreur) et la barre s'arrête.</p>
 <h4>Scenario: Allumage des diodes pendant le test</h4>
 <ul>
 <li><strong>WHEN</strong> un test de remplissage est en cours</li>
@@ -168,7 +195,7 @@ li > p {
 <li><strong>THEN</strong> les diodes se fixent au rouge et la barre s'arrête</li>
 </ul>
 <h3>Requirement: Bilan final</h3>
-<p>À la fin du test (succès, erreur ou arrêt), un bilan est présenté : « Le disque est utilisable sur toute sa capacité » si le test s'est déroulé sans erreur jusqu'à saturation et que toutes les relectures ont réussi ; « Une erreur a été rencontrée, le disque n'est pas utilisable » dans le cas contraire.</p>
+<p>À la fin du test (succès, erreur ou arrêt), un bilan doit (MUST) être présenté : « Le disque est utilisable sur toute sa capacité » si le test s'est déroulé sans erreur jusqu'à saturation et que toutes les relectures ont réussi ; « Une erreur a été rencontrée, le disque n'est pas utilisable » dans le cas contraire.</p>
 <h4>Scenario: Bilan de succès</h4>
 <ul>
 <li><strong>WHEN</strong> le test atteint la saturation sans aucune erreur</li>

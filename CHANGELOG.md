@@ -1,8 +1,6 @@
 # A venir
 
-- Lanceur macOS : Disk-tester.command à double-clic installe uv, synchronise l'environnement et ouvre l'outil.
-- Liste des disques : rafraîchie automatiquement à chaque connexion ou déconnexion d'un périphérique.
-- Détection des disques : la sortie de la commande `mount` au format Linux est désormais bien analysée, les disques système `/` et `/boot/efi` n'apparaissent plus par erreur.
+- Lanceur macOS et liste des disques dynamique : double-clic sous macOS, liste rafraîchie à chaud, `/` et `/boot/efi` exclus même via `mount`.
 - Charte graphique : définition du thème stockage de données pour les pages HTML du projet.
 - Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.
 - Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.
@@ -14,60 +12,31 @@
 
 ## :star: Nouvelles Fonctionnalités
 
-### :package: Lanceur macOS
+### :package: Lanceur macOS et liste des disques dynamique
 
 <details><summary>plus d'infos...</summary>
 
-1. Un lanceur `Disk-tester.command` à la racine du projet permet de lancer l'outil d'un double-clic dans le Finder sous macOS.
-2. Le lanceur installe uv automatiquement s'il est absent, synchronise l'environnement avec `uv sync` et met à jour le code si nécessaire (désactivable avec `DISK_TESTER_SANS_MISE_A_JOUR=1`).
+1. L'outil se lance d'un double-clic dans le Finder sous macOS : `Disk-tester.command` installe uv s'il manque, synchronise l'environnement et ouvre la fenêtre.
+2. La liste des disques se met à jour toute seule quand un périphérique est branché ou débranché ; le disque choisi reste sélectionné s'il reste branché.
+3. Les disques système (`/`, `/boot/efi`) n'apparaissent plus par erreur quand la détection passe par la commande `mount`.
 
 #### :file_folder: Fichiers impactés
 
 - Disk-tester.command
-- README.md
-- README.html
-
-#### :ticket: US concernées
-
-- (aucune US : travail d'initialisation du projet, sans ticket associé)
-
-</details>
-
-### :package: Rafraîchissement des disques
-
-<details><summary>plus d'infos...</summary>
-
-1. La liste des disques de la fenêtre principale se met à jour automatiquement quand un périphérique est branché ou débranché, sans relancer l'outil.
-2. Si le disque choisi reste branché, la sélection est conservée ; sinon elle est effacée pour éviter de lancer un test sur un disque disparu.
-
-#### :file_folder: Fichiers impactés
-
-- disk_tester/ui.py
-- tests/test_ui.py
-- README.md
-- README.html
-
-#### :ticket: US concernées
-
-- (aucune US : travail d'initialisation du projet, sans ticket associé)
-
-</details>
-
-### :bug: Détection des disques
-
-<details><summary>plus d'infos...</summary>
-
-1. Quand `/proc/mounts` n'est pas lisible, la sortie de la commande `mount` au format Linux (« dev on point type fs (options) ») était analysée comme du format macOS : le point de montage devenait « / type xfs » et échappait à l'exclusion du disque système.
-2. L'analyse reconnaît désormais les deux formats de `mount` : `/` et `/boot/efi` n'apparaissent plus dans la liste.
-3. Les tests d'interface simulent la détection : ils ne dépendent plus des disques réellement montés sur la machine qui les exécute.
-
-#### :file_folder: Fichiers impactés
-
 - disk_tester/disques.py
+- disk_tester/ui.py
 - tests/test_disques.py
 - tests/test_ui.py
-- CHANGELOG.md
-- CHANGELOG.html
+- README.md
+- README.html
+- AGENTS.md
+- openspec/specs/interface-principale/spec.md
+- openspec/specs/interface-principale/spec.html
+- openspec/specs/lancement-macos/spec.md
+- openspec/specs/lancement-macos/spec.html
+- openspec/specs/test-remplissage/spec.md
+- openspec/specs/test-remplissage/spec.html
+- openspec/changes/archive/2026-12-19-premier-dev/
 
 #### :ticket: US concernées
 

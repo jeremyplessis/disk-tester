@@ -95,7 +95,7 @@ li > p {
 <p>Définit le comportement du test de vérification d'un disque : écriture de données temporaires avec relecture immédiate, jusqu'à saturation de l'espace libre, arrêt immédiat en cas d'erreur d'entrée/sortie, puis nettoyage intégral des fichiers temporaires.</p>
 <h2>Requirements</h2>
 <h3>Requirement: Écritures avec relecture</h3>
-<p>Le test écrit des données temporaires sur le système de fichiers du disque choisi et relit chaque donnée écrite pour vérifier qu'elle est identique à ce qui a été écrit. Les écritures se poursuivent jusqu'à saturation de l'espace libre du système de fichiers.</p>
+<p>Le test doit (MUST) écrire des données temporaires sur le système de fichiers du disque choisi et relire chaque donnée écrite pour vérifier qu'elle est identique à ce qui a été écrit. Les écritures se poursuivent jusqu'à saturation de l'espace libre du système de fichiers.</p>
 <h4>Scenario: Donnée relue conforme</h4>
 <ul>
 <li><strong>WHEN</strong> une donnée vient d'être écrite puis relue</li>
@@ -107,21 +107,21 @@ li > p {
 <li><strong>THEN</strong> le test est considéré en erreur : la procédure s'arrête et le bilan final est celui d'un disque non utilisable</li>
 </ul>
 <h3>Requirement: Saturation de l'espace libre</h3>
-<p>Le test remplit l'espace libre du système de fichiers jusqu'à saturation. Lorsque le système signale qu'il n'y a plus d'espace disponible alors que toutes les écritures et relectures précédentes ont réussi, le test est considéré comme ayant atteint son objectif.</p>
+<p>Le test doit (MUST) remplir l'espace libre du système de fichiers jusqu'à saturation. Lorsque le système signale qu'il n'y a plus d'espace disponible alors que toutes les écritures et relectures précédentes ont réussi, le test est considéré comme ayant atteint son objectif.</p>
 <h4>Scenario: Espace épuisé après écritures réussies</h4>
 <ul>
 <li><strong>WHEN</strong> une écriture échoue uniquement parce qu'il n'y a plus d'espace libre, et qu'aucune erreur de lecture ou de comparaison n'est survenue</li>
 <li><strong>THEN</strong> le test se termine en succès (disque utilisable sur toute sa capacité)</li>
 </ul>
 <h3>Requirement: Arrêt à la moindre erreur d'entrée/sortie</h3>
-<p>Toute erreur d'entrée/sortie autre que la saturation attendue (erreur d'écriture, erreur de lecture, données corrompues) arrête immédiatement la procédure de test.</p>
+<p>Toute erreur d'entrée/sortie autre que la saturation attendue (erreur d'écriture, erreur de lecture, données corrompues) doit (MUST) arrêter immédiatement la procédure de test.</p>
 <h4>Scenario: Erreur d'écriture inattendue</h4>
 <ul>
 <li><strong>WHEN</strong> une écriture échoue pour une raison autre que le manque d'espace</li>
 <li><strong>THEN</strong> la procédure s'arrête immédiatement, sans poursuivre d'autres écritures</li>
 </ul>
 <h3>Requirement: Nettoyage des fichiers temporaires</h3>
-<p>Quelle que soit l'issue du test (succès ou erreur), tous les fichiers temporaires écrits pendant le test sont effacés du disque afin de rendre l'espace libre à l'utilisateurice.</p>
+<p>Quelle que soit l'issue du test (succès ou erreur), tous les fichiers temporaires écrits pendant le test doivent (MUST) être effacés du disque afin de rendre l'espace libre à l'utilisateurice.</p>
 <h4>Scenario: Nettoyage après succès</h4>
 <ul>
 <li><strong>WHEN</strong> le test se termine en succès</li>
