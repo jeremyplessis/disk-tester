@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test-remplissage Specification</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>test-remplissage Specification</h1>
+<h2>Purpose</h2>
+<p>Définit le comportement du test de vérification d'un disque : écriture de données temporaires avec relecture immédiate, jusqu'à saturation de l'espace libre, arrêt immédiat en cas d'erreur d'entrée/sortie, puis nettoyage intégral des fichiers temporaires.</p>
+<h2>Requirements</h2>
+<h3>Requirement: Écritures avec relecture</h3>
+<p>Le test écrit des données temporaires sur le système de fichiers du disque choisi et relit chaque donnée écrite pour vérifier qu'elle est identique à ce qui a été écrit. Les écritures se poursuivent jusqu'à saturation de l'espace libre du système de fichiers.</p>
+<h4>Scenario: Donnée relue conforme</h4>
+<ul>
+<li><strong>WHEN</strong> une donnée vient d'être écrite puis relue</li>
+<li><strong>THEN</strong> le contenu relu est comparé au contenu écrit et doit être strictement identique</li>
+</ul>
+<h4>Scenario: Donnée relue corrompue</h4>
+<ul>
+<li><strong>WHEN</strong> une donnée relue diffère de la donnée écrite</li>
+<li><strong>THEN</strong> le test est considéré en erreur : la procédure s'arrête et le bilan final est celui d'un disque non utilisable</li>
+</ul>
+<h3>Requirement: Saturation de l'espace libre</h3>
+<p>Le test remplit l'espace libre du système de fichiers jusqu'à saturation. Lorsque le système signale qu'il n'y a plus d'espace disponible alors que toutes les écritures et relectures précédentes ont réussi, le test est considéré comme ayant atteint son objectif.</p>
+<h4>Scenario: Espace épuisé après écritures réussies</h4>
+<ul>
+<li><strong>WHEN</strong> une écriture échoue uniquement parce qu'il n'y a plus d'espace libre, et qu'aucune erreur de lecture ou de comparaison n'est survenue</li>
+<li><strong>THEN</strong> le test se termine en succès (disque utilisable sur toute sa capacité)</li>
+</ul>
+<h3>Requirement: Arrêt à la moindre erreur d'entrée/sortie</h3>
+<p>Toute erreur d'entrée/sortie autre que la saturation attendue (erreur d'écriture, erreur de lecture, données corrompues) arrête immédiatement la procédure de test.</p>
+<h4>Scenario: Erreur d'écriture inattendue</h4>
+<ul>
+<li><strong>WHEN</strong> une écriture échoue pour une raison autre que le manque d'espace</li>
+<li><strong>THEN</strong> la procédure s'arrête immédiatement, sans poursuivre d'autres écritures</li>
+</ul>
+<h3>Requirement: Nettoyage des fichiers temporaires</h3>
+<p>Quelle que soit l'issue du test (succès ou erreur), tous les fichiers temporaires écrits pendant le test sont effacés du disque afin de rendre l'espace libre à l'utilisateurice.</p>
+<h4>Scenario: Nettoyage après succès</h4>
+<ul>
+<li><strong>WHEN</strong> le test se termine en succès</li>
+<li><strong>THEN</strong> aucun fichier temporaire du test ne subsiste sur le disque</li>
+</ul>
+<h4>Scenario: Nettoyage après erreur</h4>
+<ul>
+<li><strong>WHEN</strong> le test s'arrête sur une erreur</li>
+<li><strong>THEN</strong> les fichiers temporaires déjà écrits sont effacés, dans la mesure où le système le permet</li>
+</ul>
+<h4>Scenario: Espace restitué</h4>
+<ul>
+<li><strong>WHEN</strong> le nettoyage est terminé</li>
+<li><strong>THEN</strong> l'espace libre du disque est comparable à celui mesuré avant le test</li>
+</ul>
+</body>
+</html>
