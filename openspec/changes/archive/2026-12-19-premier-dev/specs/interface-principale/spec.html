@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Delta — interface-principale</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>Spec Delta — interface-principale</h1>
+<h2>ADDED Requirements</h2>
+<h3>Requirement: Rafraîchissement de la liste des disques</h3>
+<p>La liste des disques de la fenêtre principale n'est pas figée à l'ouverture : elle se met à jour automatiquement quand un périphérique est branché ou débranché, sans relancer l'outil. Si le disque sélectionné reste branché, la sélection est conservée ; sinon elle est effacée, pour ne jamais pouvoir lancer un test sur un disque disparu.</p>
+<h4>Scenario: Branchement d'un périphérique</h4>
+<ul>
+<li><strong>WHEN</strong> un périphérique est branché et monté pendant que la fenêtre est ouverte</li>
+<li><strong>THEN</strong> il apparaît dans la liste sans action de l'utilisateurice</li>
+</ul>
+<h4>Scenario: Débranchement d'un périphérique</h4>
+<ul>
+<li><strong>WHEN</strong> un périphérique est débranché pendant que la fenêtre est ouverte</li>
+<li><strong>THEN</strong> il disparaît de la liste sans action de l'utilisateurice</li>
+</ul>
+<h4>Scenario: Sélection conservée</h4>
+<ul>
+<li><strong>WHEN</strong> la liste se rafraîchit alors que le disque sélectionné est toujours monté</li>
+<li><strong>THEN</strong> la sélection est conservée sur ce disque</li>
+</ul>
+<h4>Scenario: Sélection effacée</h4>
+<ul>
+<li><strong>WHEN</strong> la liste se rafraîchit alors que le disque sélectionné n'est plus monté</li>
+<li><strong>THEN</strong> la sélection est effacée et le libellé du disque cible disparaît</li>
+</ul>
+<h2>MODIFIED Requirements</h2>
+<h3>Requirement: Liste des disques connectés</h3>
+<p>La fenêtre principale présente la liste des disques connectés à la machine, avec pour chacun un identifiant lisible (nom de périphérique et point de montage). L'utilisateurice sélectionne exactement un disque dans cette liste avant de pouvoir lancer un test. Seuls les disques réels testables sont listés : les disques système (montés sur <code>/</code> ou <code>/boot/efi</code>) et les montages virtuels n'apparaissent jamais, quelle que soit la source d'information du système (<code>/proc/mounts</code> ou sortie de <code>mount</code>, aux formats Linux et macOS).</p>
+<h4>Scenario: Affichage des disques</h4>
+<ul>
+<li><strong>WHEN</strong> la fenêtre principale s'ouvre</li>
+<li><strong>THEN</strong> la liste des disques montés est visible, chacun avec son périphérique et son point de montage</li>
+</ul>
+<h4>Scenario: Disque système exclu</h4>
+<ul>
+<li><strong>WHEN</strong> un disque est monté à la racine (<code>/</code>) du système</li>
+<li><strong>THEN</strong> il n'apparaît pas dans la liste : le test ne doit jamais pouvoir s'y lancer (saturer le disque système rendrait la machine inutilisable)</li>
+</ul>
+<h4>Scenario: Disques système exclus via la sortie de mount</h4>
+<ul>
+<li><strong>WHEN</strong> la détection s'appuie sur la sortie de <code>mount</code> au format Linux (« périphérique on point type système (options) »)</li>
+<li><strong>THEN</strong> les disques montés sur <code>/</code> et <code>/boot/efi</code> n'apparaissent pas dans la liste, et le point de montage comme le type de système de fichiers sont correctement identifiés</li>
+</ul>
+<h4>Scenario: Lancement sans disque choisi</h4>
+<ul>
+<li><strong>WHEN</strong> l'utilisateurice tente de lancer un test sans avoir sélectionné de disque</li>
+<li><strong>THEN</strong> le test ne démarre pas et un message invite à choisir un disque</li>
+</ul>
+</body>
+</html>

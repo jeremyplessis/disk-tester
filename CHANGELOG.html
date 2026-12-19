@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A venir</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>A venir</h1>
+<p><em>Aucune modification en attente de publication pour le moment.</em></p>
+<details><summary>:floppy_disk: v20261219T1146 - floppy_disk</summary>
+<ul>
+<li>Lanceur macOS et liste des disques dynamique : double-clic sous macOS, liste rafraîchie à chaud, <code>/</code> et <code>/boot/efi</code> exclus même via <code>mount</code>.</li>
+<li>Charte graphique : définition du thème stockage de données pour les pages HTML du projet.</li>
+<li>Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.</li>
+<li>Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.</li>
+<li>Affichage des pages HTML : espaces des mots corrigés et section « US concernées » masquée sans US.</li>
+<li>Codes courts : les 🐛, 🔨 etc. du CHANGELOG s'affichent en émoticônes dans les pages HTML.</li>
+<li>Gestion par uv : pyproject.toml et uv.lock pour lancer l'outil avec <code>uv run disk-tester</code>.</li>
+</ul>
+<details><summary>plus d'infos...</summary>
+<h2>⭐ Nouvelles Fonctionnalités</h2>
+<h3>📦 Lanceur macOS et liste des disques dynamique</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>L'outil se lance d'un double-clic dans le Finder sous macOS : <code>Disk-tester.command</code> installe uv s'il manque, synchronise l'environnement et ouvre la fenêtre.</li>
+<li>La liste des disques se met à jour toute seule quand un périphérique est branché ou débranché ; le disque choisi reste sélectionné s'il reste branché.</li>
+<li>Les disques système (<code>/</code>, <code>/boot/efi</code>) n'apparaissent plus par erreur quand la détection passe par la commande <code>mount</code>.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>Disk-tester.command</li>
+<li>disk_tester/disques.py</li>
+<li>disk_tester/ui.py</li>
+<li>tests/test_disques.py</li>
+<li>tests/test_ui.py</li>
+<li>README.md</li>
+<li>README.html</li>
+<li>AGENTS.md</li>
+<li>openspec/specs/interface-principale/spec.md</li>
+<li>openspec/specs/interface-principale/spec.html</li>
+<li>openspec/specs/lancement-macos/spec.md</li>
+<li>openspec/specs/lancement-macos/spec.html</li>
+<li>openspec/specs/test-remplissage/spec.md</li>
+<li>openspec/specs/test-remplissage/spec.html</li>
+<li>openspec/changes/archive/2026-12-19-premier-dev/</li>
+</ul>
+</details>
+<h2>🐛 Corrections</h2>
+<h3>🔨 Codes courts des émoticônes</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Les codes courts du CHANGELOG (🐛, 🔨, 📦…) s'affichent désormais en émoticônes dans les pages HTML.</li>
+<li>Un code court inconnu reste affiché tel quel, pour ne jamais altérer un texte.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>scripts/md2html.py</li>
+<li>CHANGELOG.html</li>
+<li>docs/charte-graphique.html</li>
+</ul>
+</details>
+<h3>🔨 Affichage des pages HTML</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Les mots ne sont plus anormalement espacés dans les pages HTML : les polices d'émoticônes ne captent plus l'espace et les chiffres.</li>
+<li>La section « US concernées » n'apparaît plus dans les pages HTML quand aucune US n'est liée à un changement.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>docs/charte-graphique.md</li>
+<li>docs/charte-graphique.html</li>
+<li>scripts/md2html.py</li>
+<li>CHANGELOG.html</li>
+<li>AGENTS.md</li>
+</ul>
+</details>
+<h3>🔨 Affichage des émoticônes</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Les émoticônes s'affichent désormais correctement dans les pages HTML, même sur les systèmes sans police d'émoticônes par défaut.</li>
+<li>La charte graphique documente cette règle : les polices d'émoticônes doivent figurer en fin de pile font-family.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>docs/charte-graphique.md</li>
+<li>docs/charte-graphique.html</li>
+<li>scripts/md2html.py</li>
+<li>CHANGELOG.html</li>
+</ul>
+</details>
+<h2>⭐ Nouvelles Fonctionnalités</h2>
+<h3>📦 Charte graphique</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Une charte graphique décrit désormais l'habillage des documents HTML du projet, sur le thème du stockage de données.</li>
+<li>Les pages HTML respectent une largeur de corps fixée à 85 % de l'espace d'affichage du navigateur.</li>
+<li>Une feuille de style de référence (couleurs, typographie, composants) est prête à être utilisée pour les conversions.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>docs/charte-graphique.md</li>
+</ul>
+</details>
+<h3>📦 Gestion par uv</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Le projet est désormais géré par uv : pyproject.toml décrit l'outil et uv.lock verrouille l'environnement.</li>
+<li>La commande <code>uv run disk-tester</code> lance l'outil, et <code>uv sync</code> reconstruit le venv à l'identique.</li>
+<li>Aucune dépendance pip : Tkinter reste fourni par le paquet système python3-tk.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>pyproject.toml</li>
+<li>uv.lock</li>
+<li>README.md</li>
+<li>README.html</li>
+<li>AGENTS.md</li>
+</ul>
+</details>
+<h3>📦 Conversion des documents en HTML</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Chaque document .md du projet possède désormais sa version .html jumelle, générée automatiquement.</li>
+<li>Le script de conversion ne demande aucune bibliothèque externe : il suffit d'avoir Python 3.</li>
+<li>Les pages HTML générées respectent la charte graphique, avec un corps de page large de 85 % de l'écran.</li>
+<li>Le fichier AGENTS.md n'est pas converti, conformément aux règles du projet.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>scripts/md2html.py</li>
+<li>CHANGELOG.html</li>
+<li>docs/charte-graphique.html</li>
+</ul>
+</details>
+</details>
+</details>
+</body>
+</html>

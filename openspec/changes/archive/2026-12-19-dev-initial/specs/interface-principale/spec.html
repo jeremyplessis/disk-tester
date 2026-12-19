@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Delta — interface-principale</title>
+<style>
+/* Charte graphique disk-tester — thème stockage de données 💾 */
+body {
+    width: 85%;                /* règle imposée : 85 % du navigateur */
+    margin: 0 auto;
+    background-color: #F4F7FB;
+    color: #1C2833;
+    font-family: "Segoe UI", Roboto, "DejaVu Sans", "Noto Sans", Arial,
+                 sans-serif, "Segoe UI Emoji", "Noto Color Emoji",
+                 "Apple Color Emoji";
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    color: #1B4F8A;
+}
+
+h1, h2 {
+    border-bottom: 2px solid #00B8D4;
+    padding-bottom: 0.2em;
+}
+
+a {
+    color: #1B4F8A;
+    text-decoration: underline;
+}
+
+a:hover {
+    color: #00B8D4;
+}
+
+code, pre {
+    font-family: Consolas, "Fira Code", monospace;
+}
+
+pre {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 6px;
+    padding: 1em;
+    overflow-x: auto;
+}
+
+code {
+    background-color: #12263A;
+    color: #E8EEF5;
+    border-radius: 4px;
+    padding: 0.1em 0.4em;
+}
+
+blockquote {
+    border-left: 4px solid #00B8D4;
+    background-color: #EBF2FA;
+    margin: 1em 0;
+    padding: 0.5em 1em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th {
+    background-color: #1B4F8A;
+    color: #FFFFFF;
+    padding: 0.5em 0.75em;
+    text-align: left;
+}
+
+td {
+    padding: 0.5em 0.75em;
+    border-bottom: 1px solid #D6E0EC;
+}
+
+tr:nth-child(even) {
+    background-color: #FFFFFF;
+}
+
+li > p {
+    margin: 0;
+}
+
+</style>
+</head>
+<body>
+<h1>Spec Delta — interface-principale</h1>
+<h2>Purpose</h2>
+<p>Définit le comportement de la fenêtre principale de disk-tester : affichage de la version de l'outil, choix du disque à tester, suivi de la progression du test et présentation du bilan final.</p>
+<h2>ADDED Requirements</h2>
+<h3>Requirement: Affichage de la version</h3>
+<p>La fenêtre principale affiche, dès son ouverture, la version de l'outil au format <code>vAAAAMMJJTHHMM+X.dirty</code>, où <code>AAAAMMJJTHHMM</code> est l'horodatage du dernier tag de version <code>v*</code> du dépôt git, <code>X</code> le nombre de commits depuis ce tag, et le suffixe <code>.dirty</code> n'apparaît que si l'arbre de travail a des modifications non commitées.</p>
+<h4>Scenario: Version sur un dépôt taggé et propre</h4>
+<ul>
+<li><strong>WHEN</strong> l'outil est lancé dans un dépôt dont le dernier tag est <code>v20260101120000</code>, avec 3 commits depuis ce tag et un arbre propre</li>
+<li><strong>THEN</strong> la fenêtre affiche <code>v20260101120000+3</code></li>
+</ul>
+<h4>Scenario: Version avec arrière modifié</h4>
+<ul>
+<li><strong>WHEN</strong> l'outil est lancé dans le même dépôt mais avec des fichiers modifiés non commités</li>
+<li><strong>THEN</strong> la fenêtre affiche <code>v20260101120000+3.dirty</code></li>
+</ul>
+<h4>Scenario: Dépôt sans tag</h4>
+<ul>
+<li><strong>WHEN</strong> l'outil est lancé dans un dépôt qui ne contient aucun tag <code>v*</code></li>
+<li><strong>THEN</strong> la version affichée utilise l'horodatage du commit le plus récent à la place de l'horodatage de tag</li>
+</ul>
+<h3>Requirement: Liste des disques connectés</h3>
+<p>La fenêtre principale présente la liste des disques connectés à la machine, avec pour chacun un identifiant lisible (nom de périphérique et point de montage). L'utilisateurice sélectionne exactement un disque dans cette liste avant de pouvoir lancer un test.</p>
+<h4>Scenario: Affichage des disques</h4>
+<ul>
+<li><strong>WHEN</strong> la fenêtre principale s'ouvre</li>
+<li><strong>THEN</strong> la liste des disques montés est visible, chacun avec son périphérique et son point de montage</li>
+</ul>
+<h4>Scenario: Disque système exclu</h4>
+<ul>
+<li><strong>WHEN</strong> un disque est monté à la racine (<code>/</code>) du système</li>
+<li><strong>THEN</strong> il n'apparaît pas dans la liste : le test ne doit jamais pouvoir s'y lancer (saturer le disque système rendrait la machine inutilisable)</li>
+</ul>
+<h4>Scenario: Lancement sans disque choisi</h4>
+<ul>
+<li><strong>WHEN</strong> l'utilisateurice tente de lancer un test sans avoir sélectionné de disque</li>
+<li><strong>THEN</strong> le test ne démarre pas et un message invite à choisir un disque</li>
+</ul>
+<h3>Requirement: Suivi de la progression du test</h3>
+<p>Pendant toute la durée du test, une barre de progression visible reflète la part de l'espace disque déjà testée, et une estimation du temps restant est affichée sous la barre. L'interface reste réactive pendant le test.</p>
+<h4>Scenario: Progression visible</h4>
+<ul>
+<li><strong>WHEN</strong> un test de remplissage est en cours</li>
+<li><strong>THEN</strong> la barre de progression avance au fur et à mesure des écritures</li>
+</ul>
+<h4>Scenario: Temps restant estimé</h4>
+<ul>
+<li><strong>WHEN</strong> le test est en cours et que des données ont déjà été écrites</li>
+<li><strong>THEN</strong> une estimation du temps restant, lisible (ex. « ~ 2 min 30 s restantes »), est affichée sous la barre de progression</li>
+</ul>
+<h4>Scenario: Temps restant indéterminé au tout début</h4>
+<ul>
+<li><strong>WHEN</strong> le test vient de démarrer et qu'aucune donnée n'a encore été écrite</li>
+<li><strong>THEN</strong> aucune estimation chiffrée n'est affichée (elle est encore indéterminée)</li>
+</ul>
+<h3>Requirement: Indicateur de vie</h3>
+<p>Pendant toute la durée du test, trois diodes clignotent et la barre de progression roule quand la progression stagne, pour que l'utilisateurice ne pense pas que l'application est bloquée. À la fin du test, les diodes se fixent (vertes en succès, rouges en erreur) et la barre s'arrête.</p>
+<h4>Scenario: Allumage des diodes pendant le test</h4>
+<ul>
+<li><strong>WHEN</strong> un test de remplissage est en cours</li>
+<li><strong>THEN</strong> les 3 diodes suivent, en boucle, la séquence d'allumage suivante (1 = allumée, 0 = éteinte) : toutes éteintes, 1 allumée, 2 allumées, 3 allumées, 2 allumées, 1 allumée, puis retour au début de la séquence</li>
+</ul>
+<h4>Scenario: Barre qui roule sur stagnation</h4>
+<ul>
+<li><strong>WHEN</strong> le test est en cours et qu'aucun événement de progression n'est arrivé depuis plus de 3 secondes</li>
+<li><strong>THEN</strong> la barre de progression passe en mode roulant (indéterminé) et reprend son mode normal dès le prochain événement</li>
+</ul>
+<h4>Scenario: Diodes à la fin du test</h4>
+<ul>
+<li><strong>WHEN</strong> le test se termine en succès</li>
+<li><strong>THEN</strong> les diodes se fixent au vert et la barre s'arrête</li>
+</ul>
+<h4>Scenario: Diodes en cas d'erreur</h4>
+<ul>
+<li><strong>WHEN</strong> le test se termine sur une erreur</li>
+<li><strong>THEN</strong> les diodes se fixent au rouge et la barre s'arrête</li>
+</ul>
+<h3>Requirement: Bilan final</h3>
+<p>À la fin du test (succès, erreur ou arrêt), un bilan est présenté : « Le disque est utilisable sur toute sa capacité » si le test s'est déroulé sans erreur jusqu'à saturation et que toutes les relectures ont réussi ; « Une erreur a été rencontrée, le disque n'est pas utilisable » dans le cas contraire.</p>
+<h4>Scenario: Bilan de succès</h4>
+<ul>
+<li><strong>WHEN</strong> le test atteint la saturation sans aucune erreur</li>
+<li><strong>THEN</strong> le bilan affiché est « Le disque est utilisable sur toute sa capacité »</li>
+</ul>
+<h4>Scenario: Bilan d'échec</h4>
+<ul>
+<li><strong>WHEN</strong> une erreur d'entrée/sortie survient pendant le test</li>
+<li><strong>THEN</strong> le bilan affiché est « Une erreur a été rencontrée, le disque n'est pas utilisable »</li>
+</ul>
+</body>
+</html>
