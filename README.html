@@ -99,8 +99,9 @@ li > p {
 <h2>🖥️ Ce que tu vois</h2>
 <ul>
 <li>La <strong>version</strong> de l'outil, au format <code>vAAAAMMJJTHHMM+X.dirty</code>, déduite des tags git.</li>
-<li>La <strong>liste des disques</strong> connectés à la machine (périphérique, point de montage, type).</li>
-<li>Une <strong>barre de progression</strong> pendant le test.</li>
+<li>La <strong>liste des disques</strong> connectés à la machine (périphérique, point de montage, type) — le disque système (monté sur <code>/</code>) n'apparaît pas. ⚠️ La liste se met à jour toute seule quand un périphérique est branché ou débranché. 🔄</li>
+<li>Une <strong>estimation du temps restant</strong>, sous la barre de progression. ⏱️</li>
+<li>Un <strong>indicateur de vie</strong> : trois diodes qui suivent, pendant le test, la séquence d'allumage <code>éteintes → 1 → 2 → 3 → 2 → 1</code> en boucle 💡, et une barre qui roule si la progression stagne — pour ne jamais avoir l'impression que l'application est bloquée. À la fin du test, les diodes se fixent : vertes en succès ✅, rouges en erreur ❌.</li>
 <li>Le <strong>bilan final</strong> :
 <ul>
 <li>« Le disque est utilisable sur toute sa capacité » ✅</li>
@@ -113,8 +114,9 @@ li > p {
 uv run python -m disk_tester  # équivalent</code></pre>
 <p>Sans uv :</p>
 <pre><code class="language-bash">python3 -m disk_tester</code></pre>
+<p>Sur <strong>macOS</strong>, le plus simple est de double-cliquer sur <code>Disk-tester.command</code> à la racine du projet : le lanceur installe uv s'il manque, synchronise l'environnement et ouvre l'outil. La mise à jour automatique du code peut être désactivée en définissant <code>DISK_TESTER_SANS_MISE_A_JOUR=1</code>.</p>
 <ol>
-<li>Choisis un disque dans la liste. 📋</li>
+<li>Choisis un disque dans la liste. 📋 Le disque système (monté sur <code>/</code>) n'apparaît pas : le test ne doit jamais pouvoir s'y lancer. ⚠️</li>
 <li>Clique sur <strong>Lancer le test</strong> et confirme : le test va saturer l'espace libre du disque pendant toute sa durée — plus rien d'autre ne pourra y être écrit entre-temps. ⚠️</li>
 <li>Attends la fin du test : les fichiers temporaires sont effacés automatiquement, même en cas d'erreur. 🧹</li>
 <li>Lis le bilan. 📊</li>
@@ -133,7 +135,7 @@ uv run python -m disk_tester  # équivalent</code></pre>
 <p>💡 <code>pyproject.toml</code> et <code>uv.lock</code> verrouillent l'environnement ; <code>uv sync</code> reconstruit le venv à l'identique. Tkinter ne s'installe pas par pip : il vient du paquet système <code>python3-tk</code> (si <code>uv sync</code> choisit un Python sans tkinter, épingle le Python système : <code>uv venv --python /usr/bin/python3</code>).</p>
 <h2>🛠️ Pour les développeuresses</h2>
 <ul>
-<li><strong>Tests</strong> : <code>python3 -m unittest discover -s tests</code> (18 tests, aucune dépendance externe).</li>
+<li><strong>Tests</strong> : <code>python3 -m unittest discover -s tests</code> (27 tests, aucune dépendance externe).</li>
 <li><strong>Documents</strong> : chaque <code>.md</code> est doublé en <code>.html</code> par <code>python3 scripts/md2html.py</code>, selon la <a href="docs/charte-graphique.html">charte graphique</a>. Voir aussi <a href="AGENTS.md">AGENTS.md</a> pour les règles du projet.</li>
 <li><strong>Spécifications</strong> : OpenSpec (<code>openspec/</code>), change initial : <code>dev-initial</code>.</li>
 </ul>

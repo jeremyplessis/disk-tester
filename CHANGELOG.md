@@ -1,5 +1,7 @@
 # A venir
 
+- Lanceur macOS : Disk-tester.command à double-clic installe uv, synchronise l'environnement et ouvre l'outil.
+- Liste des disques : rafraîchie automatiquement à chaque connexion ou déconnexion d'un périphérique.
 - Charte graphique : définition du thème stockage de données pour les pages HTML du projet.
 - Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.
 - Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.
@@ -8,6 +10,47 @@
 - Gestion par uv : pyproject.toml et uv.lock pour lancer l'outil avec `uv run disk-tester`.
 
 <details><summary>plus d'infos...</summary>
+
+## :star: Nouvelles Fonctionnalités
+
+### :package: Lanceur macOS
+
+<details><summary>plus d'infos...</summary>
+
+1. Un lanceur `Disk-tester.command` à la racine du projet permet de lancer l'outil d'un double-clic dans le Finder sous macOS.
+2. Le lanceur installe uv automatiquement s'il est absent, synchronise l'environnement avec `uv sync` et met à jour le code si nécessaire (désactivable avec `DISK_TESTER_SANS_MISE_A_JOUR=1`).
+
+#### :file_folder: Fichiers impactés
+
+- Disk-tester.command
+- README.md
+- README.html
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
+
+### :package: Rafraîchissement des disques
+
+<details><summary>plus d'infos...</summary>
+
+1. La liste des disques de la fenêtre principale se met à jour automatiquement quand un périphérique est branché ou débranché, sans relancer l'outil.
+2. Si le disque choisi reste branché, la sélection est conservée ; sinon elle est effacée pour éviter de lancer un test sur un disque disparu.
+
+#### :file_folder: Fichiers impactés
+
+- disk_tester/ui.py
+- tests/test_ui.py
+- README.md
+- README.html
+
+#### :ticket: US concernées
+
+- (aucune US : travail d'initialisation du projet, sans ticket associé)
+
+</details>
 
 ## :bug: Corrections
 

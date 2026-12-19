@@ -23,8 +23,15 @@ défaillances.
 - La **version** de l'outil, au format `vAAAAMMJJTHHMM+X.dirty`, déduite des
   tags git.
 - La **liste des disques** connectés à la machine (périphérique, point de
-  montage, type).
-- Une **barre de progression** pendant le test.
+  montage, type) — le disque système (monté sur `/`) n'apparaît pas. ⚠️
+  La liste se met à jour toute seule quand un périphérique est branché ou
+  débranché. 🔄
+- Une **estimation du temps restant**, sous la barre de progression. ⏱️
+- Un **indicateur de vie** : trois diodes qui suivent, pendant le test, la
+  séquence d'allumage `éteintes → 1 → 2 → 3 → 2 → 1` en boucle 💡, et
+  une barre qui roule si la progression stagne — pour ne jamais avoir l'impression
+  que l'application est bloquée. À la fin du test, les diodes se fixent :
+  vertes en succès ✅, rouges en erreur ❌.
 - Le **bilan final** :
   - « Le disque est utilisable sur toute sa capacité » ✅
   - « Une erreur a été rencontrée, le disque n'est pas utilisable » ❌
@@ -44,7 +51,13 @@ Sans uv :
 python3 -m disk_tester
 ```
 
-1. Choisis un disque dans la liste. 📋
+Sur **macOS**, le plus simple est de double-cliquer sur `Disk-tester.command`
+à la racine du projet : le lanceur installe uv s'il manque, synchronise
+l'environnement et ouvre l'outil. La mise à jour automatique du code peut être
+désactivée en définissant `DISK_TESTER_SANS_MISE_A_JOUR=1`.
+
+1. Choisis un disque dans la liste. 📋 Le disque système (monté sur `/`)
+   n'apparaît pas : le test ne doit jamais pouvoir s'y lancer. ⚠️
 2. Clique sur **Lancer le test** et confirme : le test va saturer l'espace
    libre du disque pendant toute sa durée — plus rien d'autre ne pourra y être
    écrit entre-temps. ⚠️
@@ -68,7 +81,7 @@ tkinter, épingle le Python système : `uv venv --python /usr/bin/python3`).
 
 ## 🛠️ Pour les développeuresses
 
-- **Tests** : `python3 -m unittest discover -s tests` (18 tests, aucune
+- **Tests** : `python3 -m unittest discover -s tests` (27 tests, aucune
   dépendance externe).
 - **Documents** : chaque `.md` est doublé en `.html` par
   `python3 scripts/md2html.py`, selon la

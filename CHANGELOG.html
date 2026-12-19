@@ -92,6 +92,8 @@ li > p {
 <body>
 <h1>A venir</h1>
 <ul>
+<li>Lanceur macOS : Disk-tester.command à double-clic installe uv, synchronise l'environnement et ouvre l'outil.</li>
+<li>Liste des disques : rafraîchie automatiquement à chaque connexion ou déconnexion d'un périphérique.</li>
 <li>Charte graphique : définition du thème stockage de données pour les pages HTML du projet.</li>
 <li>Conversion HTML : script Python qui génère la version .html de chaque fichier .md du projet.</li>
 <li>Affichage des émoticônes : les pages HTML déclarent désormais des polices d'émoticônes de repli.</li>
@@ -100,6 +102,34 @@ li > p {
 <li>Gestion par uv : pyproject.toml et uv.lock pour lancer l'outil avec <code>uv run disk-tester</code>.</li>
 </ul>
 <details><summary>plus d'infos...</summary>
+<h2>⭐ Nouvelles Fonctionnalités</h2>
+<h3>📦 Lanceur macOS</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>Un lanceur <code>Disk-tester.command</code> à la racine du projet permet de lancer l'outil d'un double-clic dans le Finder sous macOS.</li>
+<li>Le lanceur installe uv automatiquement s'il est absent, synchronise l'environnement avec <code>uv sync</code> et met à jour le code si nécessaire (désactivable avec <code>DISK_TESTER_SANS_MISE_A_JOUR=1</code>).</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>Disk-tester.command</li>
+<li>README.md</li>
+<li>README.html</li>
+</ul>
+</details>
+<h3>📦 Rafraîchissement des disques</h3>
+<details><summary>plus d'infos...</summary>
+<ol>
+<li>La liste des disques de la fenêtre principale se met à jour automatiquement quand un périphérique est branché ou débranché, sans relancer l'outil.</li>
+<li>Si le disque choisi reste branché, la sélection est conservée ; sinon elle est effacée pour éviter de lancer un test sur un disque disparu.</li>
+</ol>
+<h4>📂 Fichiers impactés</h4>
+<ul>
+<li>disk_tester/ui.py</li>
+<li>tests/test_ui.py</li>
+<li>README.md</li>
+<li>README.html</li>
+</ul>
+</details>
 <h2>🐛 Corrections</h2>
 <h3>🔨 Codes courts des émoticônes</h3>
 <details><summary>plus d'infos...</summary>
